@@ -77,7 +77,7 @@ The `/admin` header shows which mode is active.
 | `/news/[slug]` | Story: fact-checked date, glossary, Listen (Web Speech), 30-second summary, sources, share (LINE, Facebook, copy), stamp on read, NewsArticle JSON-LD. |
 | `/country/[k]` | `uk`, `us`, `sg`, `nz`, `au`, `cn`: country news plus an "at a glance" box. |
 | `/explore` | Calendar with follow buttons and application-window bars. Summer camps from `data/camps.json`. |
-| `/tools`, `/tools/[tool]` | 12 tools (list in `web/src/lib/tools-meta.ts`), including the Statement planner (`StatementPlanner.tsx`, `tools.ps` for the three UCAS answers with 350/4,000-character checks and `tools.essay` for one Common App essay of 250–650 words; it pulls notes from the Activity log) and the Activity log (`ActivityLog.tsx`, saved as `tools.acts`: views for UCAS notes and a Common App Activities list with its character limits, and import of books marked read on `/reading`). The hub follows the application timeline of the chosen route (UK A-Level, US, IB Diploma; `web/src/lib/tool-routes.ts`): each step has when, what to do, links to `/reading` and `/explore#competitions|camps|scholarships`, official dates from `data/events.json` placed on the student's own year, and the tools for that step. The route defaults from the child profile and is remembered in `ip-tools-route-v1`. |
+| `/tools`, `/tools/[tool]` | 13 tools (list in `web/src/lib/tools-meta.ts`), including the Statement planner (`StatementPlanner.tsx`, `tools.ps` for the three UCAS answers with 350/4,000-character checks and `tools.essay` for one Common App essay of 250–650 words; it pulls notes from the Activity log) and the Activity log (`ActivityLog.tsx`, saved as `tools.acts`: views for UCAS notes and a Common App Activities list with its character limits, and import of books marked read on `/reading`). The hub follows the application timeline of the chosen route (UK A-Level, US, IB Diploma; `web/src/lib/tool-routes.ts`): each step has when, what to do, links to `/reading` and `/explore#competitions|camps|scholarships`, official dates from `data/events.json` placed on the student's own year, and the tools for that step. The route defaults from the child profile and is remembered in `ip-tools-route-v1`. |
 | `/careers`, `/careers/[id]`, `/careers/quiz` | Careers explorer: pay chart, videos, subjects, activity plan, interest quiz. |
 | `/reading` | Reading list with Open Library covers. |
 | `/parents` | Cost in baht (`CostCalc`), English score vs visa rules, dates for parents, received child plans. |
@@ -158,3 +158,9 @@ npm run cf:preview
 - **Operator statement** on the editorial policy page (brief §13.1). The owner has not chosen the wording yet.
 - **Alumni stories** (`/seniors`), boarding schools, and a full offline PWA.
 - **Reuse `Schedule`** on `/my` or the home calendar (offered, not started).
+
+## My goal painting (`/tools/goal`)
+- `lib/goal.ts`: parts and checks per route (UK, IB, US). Checks tick themselves from the tools where possible; the rest are ticked by hand into `tools.dream.ticks` ("part.check").
+- `lib/goal-scene.ts`: an original pen-and-watercolour scene drawn in code. It is a stand-in until commissioned paintings arrive (one per university, in layers). Each activity kind in the log adds one detail; the student picks the sky.
+- `components/tools/GoalPainting.tsx`: canvas reveal from the ground up in a per-student seeded pattern; new progress since the last visit (`ip-goal-seen-v1`, per device) paints in wet, then dries. Respects reduced motion.
+- Fairness: every check counts the same, a free activity earns the same detail as a paid one, no leaderboard.

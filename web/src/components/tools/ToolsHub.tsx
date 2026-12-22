@@ -2,6 +2,7 @@
 import { daysBetween } from "@/lib/dates";
 import { activeProfile, useToday, useUserState } from "@/lib/store";
 import { TOOLS, toolBySlug } from "@/lib/tools-meta";
+import { goalProgress } from "@/lib/goal";
 import { ROUTES, currentStep, routeForProfile, stepDates, type RouteKey } from "@/lib/tool-routes";
 import { useEffect, useState } from "react";
 import { MONTHS, upcoming, yearFromProfile } from "@/lib/timeline";
@@ -22,6 +23,8 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   const year = yearFromProfile(kid?.year);
   const here = currentStep(route, year, today);
   const t = state.tools;
+  const dream = t.dream;
+  const goal = { name: [dream?.uni.trim(), dream?.course.trim()].filter(Boolean).join(" · "), pct: Math.round(goalProgress(routeForProfile(kid?.curriculum, kid?.countries), { t, year }, dream?.ticks ?? []).p * 100) };
   const status: Record<string, string> = {};
   const apps = (t.apps ?? []).filter((a) => a.due >= today).sort((a, b) => a.due.localeCompare(b.due));
   status.applications = apps.length ? `${apps.length} on the list · next deadline in ${daysBetween(today, apps[0].due)} days` : "Nothing tracked yet";
@@ -41,6 +44,15 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   status["daily-question"] = t.daily?.[today] != null ? "Answered today ✓" : "Today’s question is waiting";
   return (
     <div className="troute">
+      <TLink href="/tools/goal" className="gphero">
+        <span className="gpheroart" aria-hidden="true" />
+        <span className="gpherot">
+          <small>My goal painting</small>
+          <b>{goal.name || "Set your university goal"}</b>
+          <span>{goal.name ? `${goal.pct}% painted · every step you finish adds colour` : "Watch it fill with watercolour as you make progress"}</span>
+        </span>
+        <span className="tarr" aria-hidden="true">→</span>
+      </TLink>
       <div className="trpick" role="group" aria-label="Choose your route">
         {ROUTES.map((r) => (
           <button key={r.key} type="button" aria-pressed={r.key === routeKey} onClick={() => choose(r.key)}>
