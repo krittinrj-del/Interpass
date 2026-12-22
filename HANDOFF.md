@@ -163,7 +163,7 @@ npm run cf:preview
 - `lib/goal.ts`: parts and checks per route (UK, IB, US). Checks tick themselves from the tools where possible; the rest are ticked by hand into `tools.dream.ticks` ("part.check").
 - `lib/goal-scene.ts`: an original pen-and-watercolour scene drawn in code. It is a stand-in until commissioned paintings arrive (one per university, in layers). Each activity kind in the log adds one detail; the student picks the sky.
 - `components/tools/GoalPainting.tsx`: canvas reveal from the ground up in a per-student seeded pattern; new progress since the last visit (`ip-goal-seen-v1`, per device) paints in wet, then dries. Respects reduced motion.
-- `lib/goal-art.ts`: list of commissioned paintings (one finished square watercolour per university, optional transparent detail layers per activity kind). The pencil stage is generated from the painting in the browser. Only add art InterPass owns or has a licence for. Prompts for generating the paintings and detail layers: `docs/goal-art-prompts.md`.
+- `lib/goal-art.ts`: list of commissioned paintings (one finished square watercolour per university, optional transparent detail layers per activity kind). The pencil stage is generated from the painting in the browser. Only add art InterPass owns or has a licence for. Prompts for generating the paintings and detail layers: `docs/goal-art-prompts.md`. Where each image came from, and its terms: `docs/goal-art-sources.md` (Oxford is in; made with ChatGPT).
 - Fairness: every check counts the same, a free activity earns the same detail as a paid one, no leaderboard.
 
 ## Timeline calendar (`/tools/timeline`)
