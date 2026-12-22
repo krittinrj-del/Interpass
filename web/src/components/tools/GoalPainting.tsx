@@ -76,13 +76,14 @@ function Painting({ p, last, seed, details, sky, art, onShown }: { p: number; la
         const t = (1 - y / W) * .78 + n(x / 80, y / 80) * .42 + n(x / 19, y / 19) * .05;
         T[i] = t; if (t < lo) lo = t; if (t > hi) hi = t;
       }
-      for (let i = 0; i < T.length; i++) T[i] = (T[i] - lo) / (hi - lo);
+      for (let i = 0; i < T.length; i++) T[i] = (T[i] - lo) / (hi - lo) * .95; // top out below 1, so 100% covers every pixel
       const out = ctx.createImageData(W, W), o = out.data;
       let wetFrom = 0;
       const frame = (q: number, wet: number) => {
+        const edge = Math.min(1, (1 - q) / .05);                                     // no drying edge once it is finished
         for (let i = 0, k = 0; i < T.length; i++, k += 4) {
           const d = (q - T[i]) / .03, a = d <= 0 ? 0 : d >= 1 ? 1 : d;
-          const rim = d > 0 && d < 3 ? Math.max(0, 1 - Math.abs(d - 1.2) / 1.8) : 0; // pigment pools at the drying edge
+          const rim = d > 0 && d < 3 ? edge * Math.max(0, 1 - Math.abs(d - 1.2) / 1.8) : 0; // pigment pools at the drying edge
           let sh = 1 - .16 * rim;
           if (wet > 0 && T[i] > wetFrom && T[i] <= q) sh *= 1 - .14 * wet;         // new paint looks wet
           o[k] = A[k] * (1 - a) + B[k] * sh * a; o[k + 1] = A[k + 1] * (1 - a) + B[k + 1] * sh * a; o[k + 2] = A[k + 2] * (1 - a) + B[k + 2] * sh * a; o[k + 3] = 255;

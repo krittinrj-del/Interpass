@@ -7,6 +7,7 @@ import type { ActKind } from "./store";
 export interface GoalArt { id: string; match: RegExp; src: string; credit: string; details?: Partial<Record<ActKind, string>> }
 
 export const GOAL_ART: GoalArt[] = [
+  { id: "oxford", match: /oxford/i, src: "/goal-art/oxford.jpg", credit: "Illustration made for InterPass" },
   // { id: "oxford", match: /oxford/i, src: "/goal-art/oxford.jpg", credit: "Painted for InterPass by …", details: { reading: "/goal-art/oxford-reading.png" } },
 ];
 
