@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DETAILS, SKIES, goalProgress } from "@/lib/goal";
 import { goalSceneSvg } from "@/lib/goal-scene";
+import { artFor, type GoalArt } from "@/lib/goal-art";
 import { activeProfile, reducedMotion, useToday, useUserState, type ActKind } from "@/lib/store";
 import { routeForProfile } from "@/lib/tool-routes";
 import { yearFromProfile } from "@/lib/timeline";
@@ -20,24 +21,55 @@ function noise(seed: number) {
   };
   return (x: number, y: number) => { let t = 0, a = .5, f = 1; for (let o = 0; o < 5; o++) { t += a * v(x * f, y * f); a *= .5; f *= 2.1; } return t; };
 }
-const loadImg = (svg: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+const loadSrc = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const loadImg = (svg: string) => loadSrc("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
+/** Draw an image to fill the square, cropping the longer side. */
+function cover(ctx: CanvasRenderingContext2D, img: HTMLImageElement) {
+  const s = Math.min(img.naturalWidth, img.naturalHeight);
+  ctx.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, W, W);
+}
+/** The pencil drawing a painting starts from, made from the finished painting: its edges as graphite lines over a faint tone. */
+function pencilFrom(B: Uint8ClampedArray, seed: number) {
+  const L = new Float32Array(W * W), A = new Uint8ClampedArray(B.length), n = noise(seed + 7);
+  for (let i = 0, k = 0; i < L.length; i++, k += 4) L[i] = .3 * B[k] + .59 * B[k + 1] + .11 * B[k + 2];
+  for (let y = 0, i = 0, k = 0; y < W; y++) for (let x = 0; x < W; x++, i++, k += 4) {
+    const g = (dx: number, dy: number) => L[Math.min(W - 1, Math.max(0, y + dy)) * W + Math.min(W - 1, Math.max(0, x + dx))];
+    const gx = g(1, -1) + 2 * g(1, 0) + g(1, 1) - g(-1, -1) - 2 * g(-1, 0) - g(-1, 1);
+    const gy = g(-1, 1) + 2 * g(0, 1) + g(1, 1) - g(-1, -1) - 2 * g(0, -1) - g(1, -1);
+    const e = Math.min(1, Math.hypot(gx, gy) / 260) ** 1.2;                     // line strength
+    const grain = .75 + .5 * n(x / 1.6, y / 1.6);                               // graphite catches the paper
+    const v = 255 - e * 150 * grain - (255 - L[i]) * .08;                     // same paper as the painting
+    A[k] = v; A[k + 1] = v * .995; A[k + 2] = v * .985; A[k + 3] = 255;
+  }
+  return A;
+}
 
 /** The painting: a pencil drawing that fills with watercolour from the ground up as progress grows. Each student's colour spreads in its own pattern. */
-function Painting({ p, last, seed, details, sky, onShown }: { p: number; last: number; seed: number; details: ActKind[]; sky: number; onShown: () => void }) {
+function Painting({ p, last, seed, details, sky, art, onShown }: { p: number; last: number; seed: number; details: ActKind[]; sky: number; art?: GoalArt; onShown: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const shown = useRef(onShown); shown.current = onShown;
   const target = useRef(p); target.current = p;
   // the drawing engine for the current scene: frame(q, wet) paints up to q; run() animates; q = level on screen
   const eng = useRef<{ run: (a: number, b: number, ms: number, wet: (t: number) => number) => Promise<void>; frame: (q: number, wet: number) => void; q: number; ready: boolean } | null>(null);
-  const key = `${seed}|${details.join(",")}|${sky}`;
+  const key = `${seed}|${details.join(",")}|${sky}|${art?.id ?? ""}`;
   useEffect(() => {
     let stop = false, raf = 0;
     const cv = ref.current!, ctx = cv.getContext("2d", { willReadFrequently: true })!;
     (async () => {
-      const [ink, paint] = await Promise.all([goalSceneSvg({ paint: false, details, sky, seed }), goalSceneSvg({ paint: true, details, sky, seed })].map(loadImg));
-      if (stop) return;
-      ctx.drawImage(ink, 0, 0, W, W); const A = ctx.getImageData(0, 0, W, W).data;
-      ctx.drawImage(paint, 0, 0, W, W); const B = ctx.getImageData(0, 0, W, W).data;
+      let A: Uint8ClampedArray, B: Uint8ClampedArray;
+      if (art) {
+        // a commissioned painting, with the artist's detail layers for this student's activities on top
+        const layers = details.map((k) => art.details?.[k]).filter((x): x is string => !!x);
+        const [img, ...over] = await Promise.all([loadSrc(art.src), ...layers.map((l) => loadSrc(l).catch(() => null))]);
+        if (stop) return;
+        cover(ctx, img); over.forEach((o) => o && cover(ctx, o));
+        B = ctx.getImageData(0, 0, W, W).data; A = pencilFrom(B, seed);
+      } else {
+        const [ink, paint] = await Promise.all([goalSceneSvg({ paint: false, details, sky, seed }), goalSceneSvg({ paint: true, details, sky, seed })].map(loadImg));
+        if (stop) return;
+        ctx.drawImage(ink, 0, 0, W, W); A = ctx.getImageData(0, 0, W, W).data;
+        ctx.drawImage(paint, 0, 0, W, W); B = ctx.getImageData(0, 0, W, W).data;
+      }
       const n = noise(seed), T = new Float32Array(W * W);
       let lo = 9, hi = -9;
       for (let y = 0, i = 0; y < W; y++) for (let x = 0; x < W; x++, i++) {
@@ -106,6 +138,7 @@ export function GoalPainting({ serverToday, ucasMain }: { serverToday: string; u
   const { parts, p } = goalProgress(route, { t, year }, d.ticks);
   const details = useMemo(() => DETAILS.filter((x) => (t.acts ?? []).some((a) => a.kind === x.k)).map((x) => x.k), [t.acts]);
   const id = kid?.id ?? "_";
+  const art = artFor(d.uni);
   const seed = seedFrom(`${id}|${kid?.name ?? ""}`);
   const [last, setLast] = useState<number | null>(null);
   const [done, setDone] = useState(false);
@@ -131,7 +164,7 @@ export function GoalPainting({ serverToday, ucasMain }: { serverToday: string; u
   return (
     <div className="gp">
       <figure className="gpframe">
-        {last == null ? <div className="gpcanvas" /> : <Painting p={p} last={last} seed={seed} details={details} sky={d.sky} onShown={markSeen} />}
+        {last == null ? <div className="gpcanvas" /> : <Painting p={p} last={last} seed={seed} details={details} sky={d.sky} art={art} onShown={markSeen} />}
         <figcaption><span>{Math.round(p * 100)}% painted</span><span className={`gpsig${done ? " on" : ""}`}>{kid?.name ? `${kid.name}’s` : "My"} painting{d.since ? ` · since ${d.since}` : ""}</span></figcaption>
       </figure>
 
@@ -180,17 +213,20 @@ export function GoalPainting({ serverToday, ucasMain }: { serverToday: string; u
         </ol>
 
         <div className="gpextras">
-          <p className="gph">Your activities paint details into the picture</p>
+          {(!art || art.details) && <p className="gph">Your activities paint details into the picture</p>}
           <ul className="gpdet">
-            {DETAILS.map((x) => {
+            {DETAILS.filter((x) => !art || art.details?.[x.k]).map((x) => {
               const has = details.includes(x.k);
               return <li key={x.k} className={has ? "on" : ""}>{has ? "✓" : "+"} {x.t} <span className="note">· {has ? "from your log" : `log ${x.k === "sport-arts" ? "a sport or art" : x.k === "other" ? "anything else" : `a ${x.k === "work" ? "work placement" : x.k === "volunteer" ? "volunteering role" : x.k}`}`}</span></li>;
             })}
           </ul>
-          <p className="gph">Sky</p>
-          <div className="row" role="radiogroup" aria-label="Sky" style={{ gap: 6 }}>
-            {SKIES.map((s, i) => <button key={s} className="chip gpsky" role="radio" aria-checked={d.sky === i} aria-pressed={d.sky === i} onClick={() => save({ sky: i })}>{s}</button>)}
-          </div>
+          {!art && <>
+            <p className="gph">Sky</p>
+            <div className="row" role="radiogroup" aria-label="Sky" style={{ gap: 6 }}>
+              {SKIES.map((s, i) => <button key={s} className="chip gpsky" role="radio" aria-checked={d.sky === i} aria-pressed={d.sky === i} onClick={() => save({ sky: i })}>{s}</button>)}
+            </div>
+          </>}
+          {art && <p className="note">{art.credit}</p>}
         </div>
       </div>
     </div>
