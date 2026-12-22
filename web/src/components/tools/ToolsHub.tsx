@@ -1,16 +1,26 @@
 "use client";
 import { daysBetween } from "@/lib/dates";
-import { useToday, useUserState } from "@/lib/store";
-import { STAGES, TOOLS } from "@/lib/tools-meta";
-import { MONTHS, upcoming } from "@/lib/timeline";
+import { activeProfile, useToday, useUserState } from "@/lib/store";
+import { TOOLS, toolBySlug } from "@/lib/tools-meta";
+import { ROUTES, currentStep, routeForProfile, stepDates, type RouteKey } from "@/lib/tool-routes";
+import { useEffect, useState } from "react";
+import { MONTHS, upcoming, yearFromProfile } from "@/lib/timeline";
 import { weekStats } from "@/lib/week";
 import { ToolIcon } from "./ToolIcon";
 import { TLink } from "../TLink";
 
-/** Tools grouped by stage (plan, exams, apply, go abroad), each card with a live line from the active child's saved data. */
+/** Tools in the order of the application timeline for the chosen route (UK, US or IB), each card with a live line from the active child's saved data. */
 export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; testDeadline: string }) {
   const today = useToday(serverToday);
   const { state } = useUserState();
+  const kid = activeProfile(state);
+  const [picked, setPicked] = useState<RouteKey | null>(null);
+  useEffect(() => { try { const r = localStorage.getItem(ROUTE_KEY); if (r === "uk" || r === "us" || r === "ib") setPicked(r); } catch {} }, []);
+  const choose = (r: RouteKey) => { setPicked(r); try { localStorage.setItem(ROUTE_KEY, r); } catch {} };
+  const routeKey = picked ?? routeForProfile(kid?.curriculum, kid?.countries);
+  const route = ROUTES.find((r) => r.key === routeKey)!;
+  const year = yearFromProfile(kid?.year);
+  const here = currentStep(route, year, today);
   const t = state.tools;
   const status: Record<string, string> = {};
   const apps = (t.apps ?? []).filter((a) => a.due >= today).sort((a, b) => a.due.localeCompare(b.due));
@@ -26,38 +36,76 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   if (t.timeline) { const nx = upcoming(t.timeline, today, 6)[0]; status.timeline = nx ? `Next: ${nx.title} (${MONTHS[nx.m]} ${nx.y})` : `${t.timeline.events.length} marks`; } else status.timeline = "Make your plan";
   status["daily-question"] = t.daily?.[today] != null ? "Answered today ✓" : "Today’s question is waiting";
   return (
-    <div className="tstages">
-      <nav className="tsjump" aria-label="Jump to a stage">
-        {STAGES.map((g, i) => <a key={g.key} href={`#stage-${g.key}`}><b>{i + 1}</b>{g.title}</a>)}
-      </nav>
-      {STAGES.map((g, i) => {
-        const tools = TOOLS.filter((x) => x.stage === g.key);
-        return (
-          <section key={g.key} id={`stage-${g.key}`} className="tstage" aria-labelledby={`sh-${g.key}`}>
-            <header className="tsh">
-              <span className="tsn" aria-hidden="true">{i + 1}</span>
-              <div>
-                <p className="tswhen">{g.when}</p>
-                <h2 id={`sh-${g.key}`}>{g.title}</h2>
-                <p>{g.text}</p>
+    <div className="troute">
+      <div className="trpick" role="group" aria-label="Choose your route">
+        {ROUTES.map((r) => (
+          <button key={r.key} type="button" aria-pressed={r.key === routeKey} onClick={() => choose(r.key)}>
+            <b>{r.name}</b><span>{r.short}</span>
+          </button>
+        ))}
+      </div>
+      <p className="trnote">
+        {kid && year ? <>Showing where <b>{kid.name || "your child"}</b> is now ({kid.year}).</> : <>Add a profile with the year group to see where you are now.</>}
+        {" "}Steps follow the application timeline from Year 9 to the first term at university.
+      </p>
+      <ol className="trsteps">
+        {route.steps.map((st, i) => {
+          const dates = stepDates(route, i, today, year);
+          const cls = here < 0 ? "" : i < here ? " past" : i === here ? " now" : "";
+          return (
+            <li key={`${route.key}-${st.id}`} className={`trstep${cls}`} aria-current={i === here ? "step" : undefined}>
+              <span className="trdot" aria-hidden="true">{i + 1}</span>
+              <div className="trinfo">
+                <p className="trwhen">{st.when}{i === here && <span className="trhere">You are here</span>}</p>
+                <h2>{st.title}</h2>
+                {i >= here && <ul className="trtodo">{st.todo.map((t) => <li key={t}>{t}</li>)}</ul>}
+                {dates.length > 0 && (
+                  <ul className="trdates" aria-label="Official dates">
+                    <li className="trfor">Next official dates</li>
+                    {dates.map((d) => <li key={d.id}><b>{fmt(d.date)}</b> {d.title}{d.note ? <span> · {d.note}</span> : null}</li>)}
+                  </ul>
+                )}
               </div>
-            </header>
-            <div className="tsc">
-              {tools.map((x) => (
-                <TLink key={x.slug} href={`/tools/${x.slug}`} className="tool tmini" style={{ viewTransitionName: `tc-${x.slug}` }}>
-                  <ToolIcon d={x.icon} name={`ti-${x.slug}`} />
-                  <span className="tmb">
-                    <h3 style={{ viewTransitionName: `tt-${x.slug}`, width: "fit-content" }}>{x.title}</h3>
-                    <span className="tms">{x.short}</span>
-                    {status[x.slug] && <span className="tstat">{status[x.slug]}</span>}
-                  </span>
-                  <span className="tarr" aria-hidden="true">→</span>
-                </TLink>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+              {i < here ? (
+                <div className="trdone">
+                  {st.tools.map((slug) => { const x = toolBySlug(slug)!; return <TLink key={slug} href={`/tools/${x.slug}`}><ToolIcon d={x.icon} />{x.title}</TLink>; })}
+                </div>
+              ) : (
+              <div className="tsc">
+                {st.tools.map((slug) => {
+                  const x = toolBySlug(slug)!;
+                  return (
+                    <TLink key={slug} href={`/tools/${x.slug}`} className="tool tmini">
+                      <ToolIcon d={x.icon} />
+                      <span className="tmb">
+                        <h3>{x.title}</h3>
+                        <span className="tms">{x.short}</span>
+                        {status[x.slug] && <span className="tstat">{status[x.slug]}</span>}
+                      </span>
+                      <span className="tarr" aria-hidden="true">→</span>
+                    </TLink>
+                  );
+                })}
+              </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <section className="tall" aria-labelledby="tall-h">
+        <h2 id="tall-h">All tools</h2>
+        <div className="tallg">
+          {TOOLS.map((x) => (
+            <TLink key={x.slug} href={`/tools/${x.slug}`} style={{ viewTransitionName: `tc-${x.slug}` }}>
+              <ToolIcon d={x.icon} name={`ti-${x.slug}`} /><span style={{ viewTransitionName: `tt-${x.slug}` }}>{x.title}</span>
+            </TLink>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
+
+const ROUTE_KEY = "ip-tools-route-v1";
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmt = (iso: string) => `${Number(iso.slice(8, 10))} ${MON[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
