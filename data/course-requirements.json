@@ -56,7 +56,11 @@
    },
    "test": "esat",
    "interview": "Shortlisted applicants are interviewed in December.",
-   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/engineering-science"
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/engineering-science",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "ox-maths",
@@ -97,7 +101,11 @@
    },
    "test": "tmua",
    "interview": "Shortlisted applicants are interviewed in December.",
-   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics"
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "ox-cs",
@@ -146,7 +154,11 @@
    },
    "test": "tmua",
    "interview": "Shortlisted applicants are interviewed in December.",
-   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/computer-science"
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/computer-science",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "ox-med",
@@ -199,7 +211,11 @@
    },
    "test": "ucat",
    "interview": "Shortlisted applicants are interviewed in December.",
-   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/medicine"
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/medicine",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "ox-ppe",
@@ -219,7 +235,11 @@
    },
    "test": "tara",
    "interview": "Shortlisted applicants are interviewed in December.",
-   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/philosophy-politics-and-economics"
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/philosophy-politics-and-economics",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "ox-law",
@@ -239,7 +259,11 @@
    },
    "test": "lnat",
    "interview": "Shortlisted applicants are interviewed in December.",
-   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/law-jurisprudence"
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/law-jurisprudence",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "cam-eng",
@@ -287,7 +311,11 @@
    "test": "esat",
    "interview": "Most applicants are interviewed.",
    "colleges": true,
-   "url": "https://www.undergraduate.study.cam.ac.uk/courses/engineering-ba-hons-meng"
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/engineering-ba-hons-meng",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "cam-med",
@@ -333,7 +361,11 @@
    "test": "ucat",
    "interview": "Most applicants are interviewed.",
    "colleges": true,
-   "url": "https://www.undergraduate.study.cam.ac.uk/courses/medicine-mb-bchir"
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/medicine-mb-bchir",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "cam-cs",
@@ -376,7 +408,11 @@
    "test": "tmua",
    "interview": "Most applicants are interviewed.",
    "colleges": true,
-   "url": "https://www.undergraduate.study.cam.ac.uk/courses/computer-science-ba-hons-meng"
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/computer-science-ba-hons-meng",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "cam-econ",
@@ -412,7 +448,11 @@
    "test": "tmua",
    "interview": "Most applicants are interviewed.",
    "colleges": true,
-   "url": "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons"
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "cam-law",
@@ -434,7 +474,11 @@
    "test": "lnat",
    "interview": "Most applicants are interviewed.",
    "colleges": true,
-   "url": "https://www.undergraduate.study.cam.ac.uk/courses/law-ba-hons"
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/law-ba-hons",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "cam-natsci",
@@ -473,7 +517,11 @@
    "test": "esat",
    "interview": "Most applicants are interviewed.",
    "colleges": true,
-   "url": "https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences-ba-hons-msci"
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences-ba-hons-msci",
+   "en": {
+    "o": 7.5,
+    "e": 7.0
+   }
   },
   {
    "id": "ic-mech",
@@ -536,7 +584,12 @@
    },
    "test": "esat",
    "interview": "Shortlisted applicants are invited to interview.",
-   "url": "https://www.imperial.ac.uk/study/courses/undergraduate/mechanical-engineering/"
+   "url": "https://www.imperial.ac.uk/study/courses/undergraduate/mechanical-engineering/",
+   "en": {
+    "o": 6.5,
+    "e": 6.0,
+    "label": "Imperial standard level"
+   }
   },
   {
    "id": "ic-comp",
@@ -581,7 +634,12 @@
    },
    "test": "tmua",
    "interview": "Shortlisted applicants are invited to interview.",
-   "url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/"
+   "url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/",
+   "en": {
+    "o": 6.5,
+    "e": 6.0,
+    "label": "Imperial standard level"
+   }
   },
   {
    "id": "ic-med",
@@ -635,7 +693,13 @@
    },
    "test": "ucat",
    "interview": "Applicants are invited to interview on predicted grades and UCAT score.",
-   "url": "https://www.imperial.ac.uk/study/courses/undergraduate/medicine/"
+   "url": "https://www.imperial.ac.uk/study/courses/undergraduate/medicine/",
+   "en": {
+    "o": 7.0,
+    "e": 6.5,
+    "label": "Imperial higher level",
+    "note": "Confirmed for graduate entry and older MBBS documents; check the course page for the school-leaver MBBS."
+   }
   },
   {
    "id": "lse-econ",
@@ -668,7 +732,11 @@
     "text": "39 with 766 at HL, with 7 in HL Maths."
    },
    "test": "tmua",
-   "url": "https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics"
+   "url": "https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics",
+   "en": {
+    "o": 7.0,
+    "e": 7.0
+   }
   },
   {
    "id": "lse-law",
@@ -688,7 +756,11 @@
     "text": "LSE's usual IB range is 37–39 with 666 or 766 at HL; check the course page for this course's figure."
    },
    "test": "lnat",
-   "url": "https://www.lse.ac.uk/study-at-lse/undergraduate/llb-bachelor-of-laws"
+   "url": "https://www.lse.ac.uk/study-at-lse/undergraduate/llb-bachelor-of-laws",
+   "en": {
+    "o": 7.0,
+    "e": 7.0
+   }
   },
   {
    "id": "ucl-med",
@@ -742,7 +814,11 @@
    },
    "test": "ucat",
    "interview": "Shortlisted applicants are interviewed.",
-   "url": "https://www.ucl.ac.uk/medical-sciences/divisions/medical-school/study/undergraduate/mbbs-admissions/entry-requirements/2027-entry"
+   "url": "https://www.ucl.ac.uk/medical-sciences/divisions/medical-school/study/undergraduate/mbbs-admissions/entry-requirements/2027-entry",
+   "en": {
+    "label": "UCL level 4",
+    "note": "UCL's pages give different IELTS scores for level 4 (7.0 to 7.5 overall); check UCL's English language page."
+   }
   },
   {
    "id": "kcl-med",
@@ -788,7 +864,12 @@
    },
    "test": "ucat",
    "testNote": "No minimum UCAT score was applied in the last cycle; applicants are ranked on UCAT, GCSEs and widening-participation indicators.",
-   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/medicine-mbbs/requirements"
+   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/medicine-mbbs/requirements",
+   "en": {
+    "o": 7.0,
+    "e": 6.5,
+    "label": "KCL band B"
+   }
   },
   {
    "id": "kcl-law",
@@ -808,7 +889,12 @@
    },
    "test": "lnat",
    "testNote": "Sit the LNAT by 31 December, or the application is not considered further.",
-   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/law-llb/entry-requirements"
+   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/law-llb/entry-requirements",
+   "en": {
+    "o": 7.0,
+    "e": 6.5,
+    "label": "KCL band B"
+   }
   },
   {
    "id": "kcl-cs",
@@ -842,7 +928,13 @@
     ],
     "text": "39 or 20 points from three HL subjects, with 6 in HL Maths (Analysis and Approaches)."
    },
-   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/computer-science-bsc/requirements"
+   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/computer-science-bsc/requirements",
+   "en": {
+    "o": 6.5,
+    "e": 6.0,
+    "label": "KCL band D",
+    "note": "Band D covers Natural, Mathematical and Engineering Sciences courses not in band B; check the course page."
+   }
   },
   {
    "id": "kcl-econ",
@@ -874,7 +966,10 @@
     ],
     "text": "38, with 6 in HL Maths (either course)."
    },
-   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/economics-bsc/entry-requirements"
+   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/economics-bsc/entry-requirements",
+   "en": {
+    "note": "Check the course page for the English band."
+   }
   },
   {
    "id": "ed-med",
@@ -927,7 +1022,11 @@
    },
    "test": "ucat",
    "testNote": "For 2027 entry the minimum UCAT total is 1850, and SJT Band 4 is not accepted.",
-   "url": "https://study.ed.ac.uk/programmes/undergraduate/354-mbchb-medicine-6-year-programme/entry-requirements"
+   "url": "https://study.ed.ac.uk/programmes/undergraduate/354-mbchb-medicine-6-year-programme/entry-requirements",
+   "en": {
+    "o": 7.5,
+    "e": 7.5
+   }
   },
   {
    "id": "ed-cs",
@@ -961,7 +1060,11 @@
     ],
     "text": "Recent offers range from 43 (777 at HL) to 34 (665 at HL), with 6 in HL Maths (Analysis and Approaches) and SL English at 5."
    },
-   "url": "https://study.ed.ac.uk/programmes/undergraduate/57-computer-science/entry-requirements"
+   "url": "https://study.ed.ac.uk/programmes/undergraduate/57-computer-science/entry-requirements",
+   "en": {
+    "o": 6.5,
+    "e": 5.5
+   }
   },
   {
    "id": "wa-econ",
@@ -995,7 +1098,13 @@
    },
    "test": "tmua",
    "testNote": "Optional, but a high score can lower your offer.",
-   "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-economics/"
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-economics/",
+   "en": {
+    "o": 7.0,
+    "e": 6.5,
+    "label": "Warwick band C",
+    "note": "Band from Warwick's department list; check the course page."
+   }
   },
   {
    "id": "wa-maths",
@@ -1035,7 +1144,13 @@
    },
    "test": "tmua",
    "testNote": "Most applicants take the TMUA (most offers last cycle went to scores of 5.0 and above). Without it, offers ask for grade 2 in any STEP paper.",
-   "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-mathematics/"
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-mathematics/",
+   "en": {
+    "o": 6.5,
+    "e": 6.0,
+    "label": "Warwick band B",
+    "note": "Band from Warwick's department list; check the course page."
+   }
   },
   {
    "id": "wa-cs",
@@ -1068,7 +1183,13 @@
     "text": "39 with 766 at HL, including 7 in HL Maths (Analysis and Approaches)."
    },
    "test": "tmua",
-   "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-computer-science/"
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-computer-science/",
+   "en": {
+    "o": 6.5,
+    "e": 6.0,
+    "label": "Warwick band B",
+    "note": "Band from Warwick's department list; check the course page."
+   }
   },
   {
    "id": "wa-eng",
@@ -1099,7 +1220,10 @@
     "need": [],
     "text": "The IB offer is not listed on the course page we checked: ask Warwick or see the course page."
    },
-   "url": "https://warwick.ac.uk/study/undergraduate/courses/meng-engineering/"
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/meng-engineering/",
+   "en": {
+    "note": "Check the course page for the English band."
+   }
   },
   {
    "id": "wa-law",
@@ -1117,7 +1241,13 @@
     "need": [],
     "text": "38. No LNAT."
    },
-   "url": "https://warwick.ac.uk/study/undergraduate/courses/llb-law/"
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/llb-law/",
+   "en": {
+    "o": 7.0,
+    "e": 6.5,
+    "label": "Warwick band C",
+    "note": "Band from Warwick's department list; check the course page."
+   }
   },
   {
    "id": "wa-ppe",
@@ -1135,7 +1265,47 @@
     "need": [],
     "text": "38, with 4 in HL Maths or 5 in SL Maths."
    },
-   "url": "https://warwick.ac.uk/study/undergraduate/courses/ba-bsc-philosophy-politics-economics/"
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/ba-bsc-philosophy-politics-economics/",
+   "en": {
+    "o": 7.0,
+    "e": 6.5,
+    "label": "Warwick band C",
+    "note": "Band from Warwick's department list; check the course page."
+   }
+  }
+ ],
+ "enSrc": [
+  {
+   "uni": "Oxford",
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/applying/for-international-students/english-language-requirements-visas"
+  },
+  {
+   "uni": "Cambridge",
+   "url": "https://www.undergraduate.study.cam.ac.uk/apply/before/entry-requirements"
+  },
+  {
+   "uni": "Imperial",
+   "url": "https://www.imperial.ac.uk/study/apply/english-language/"
+  },
+  {
+   "uni": "LSE",
+   "url": "https://www.lse.ac.uk/study-at-lse/Undergraduate/Prospective-Students/How-to-Apply/English-language-requirements"
+  },
+  {
+   "uni": "UCL",
+   "url": "https://www.ucl.ac.uk/study/prospective-students/undergraduate/how-apply/english-language-requirements"
+  },
+  {
+   "uni": "KCL",
+   "url": "https://www.kcl.ac.uk/study/undergraduate/how-to-apply/english-language-requirements"
+  },
+  {
+   "uni": "Edinburgh",
+   "url": "https://study.ed.ac.uk/undergraduate/entry-requirements/english-language"
+  },
+  {
+   "uni": "Warwick",
+   "url": "https://warwick.ac.uk/study/undergraduate/applying/english-language-requirements/"
   }
  ]
 }

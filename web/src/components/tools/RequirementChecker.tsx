@@ -4,16 +4,17 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import data from "../../../../data/course-requirements.json";
 import tests from "../../../../data/admissions-tests.json";
-import { activeProfile, useUserState } from "@/lib/store";
+import { activeProfile, saveProfile, useUserState } from "@/lib/store";
 import { checkAL, checkHL } from "./GradeCheck";
 
 interface Need { s: string[]; g: string | number; n?: number; ifTaken?: boolean; ifOffered?: boolean }
 interface Course {
-  id: string; uni: string; course: string; area: string; url: string; test?: string; testNote?: string; interview?: string; colleges?: boolean;
+  id: string; uni: string; course: string; area: string; url: string; test?: string; testNote?: string; en?: { o?: number; e?: number; label?: string; note?: string }; interview?: string; colleges?: boolean;
   al: { offer: string; top?: string; need: Need[]; text: string; alt?: { offer: string; need: Need[] } }; // alt = the offer with four A-levels
   ib: { total: number; top?: number; label?: string; hl: string; need: Need[]; text: string }; // total 0 = no IB offer listed; top = the top of an offer range
 }
 const COURSES = data.courses as Course[];
+const EN_SRC = Object.fromEntries(data.enSrc.map((x) => [x.uni, x.url]));
 const UNIS = [...new Set(COURSES.map((c) => c.uni))];
 const AREAS: [string, string][] = [["eng", "Engineering"], ["cs", "Computer science"], ["maths", "Maths"], ["sci", "Sciences"], ["med", "Medicine"], ["econ", "Economics and PPE"], ["law", "Law"]];
 const SUBJ = ["Maths", "Further Maths", "Physics", "Chemistry", "Biology", "Economics", "Computer Science", "English", "History", "Geography", "Psychology", "Business", "Politics", "Chinese", "Other language", "Art", "Other"];
@@ -26,7 +27,16 @@ type Mine = { mode: "al" | "ib"; al: { s: string; g: string }[]; ib: { total: nu
 type Line = { t: string; ok: boolean | null };
 
 /** Each requirement as a line with ✓ (met), ✗ (not met) or ? (can't tell yet). */
-function check(c: Course, m: Mine): ReturnType<typeof check1> {
+type Ielts = { o: number; b: number } | undefined;
+/** Adds the IELTS line: a score below the course's needs makes the course "close" at best (a test can be retaken). */
+function check(c: Course, m: Mine, ie: Ielts): ReturnType<typeof check1> {
+  const r = checkGrades(c, m);
+  if (!c.en?.o || !ie || r.status === "todo") return r;
+  const ok = ie.o >= c.en.o && ie.b >= (c.en.e ?? 0);
+  const lines = [...r.lines, { t: `IELTS ${c.en.o} (${c.en.e} in each skill): you have ${ie.o} (lowest ${ie.b})`, ok }];
+  return { ...r, lines, status: ok || r.status === "no" ? r.status : "close" };
+}
+function checkGrades(c: Course, m: Mine): ReturnType<typeof check1> {
   // with four A-levels some courses accept another offer: use whichever the student meets, or the closer one
   if (m.mode === "al" && c.al.alt && m.al.filter((x) => x.s && x.g).length >= 4) {
     const a = check1(c, m), b = check1({ ...c, al: { ...c.al, ...c.al.alt } }, m), o = { ok: 0, close: 1, no: 2, todo: 3 };
@@ -92,7 +102,8 @@ export function RequirementChecker() {
   const [pickArea, setArea] = useState<string | null>(null); // null = follow the goal or profile course (they load after the first render)
   const area = pickArea ?? areaOf(t.dream?.course || kid?.course || "");
   const [open, setOpen] = useState<string | null>(null);
-  const rows = useMemo(() => COURSES.filter((c) => (!uni || c.uni === uni) && (!area || c.area === area)).map((c) => ({ c, r: check(c, m) })), [uni, area, m]);
+  const ie = kid?.ielts;
+  const rows = useMemo(() => COURSES.filter((c) => (!uni || c.uni === uni) && (!area || c.area === area)).map((c) => ({ c, r: check(c, m, ie) })), [uni, area, m, ie]);
   const order = { ok: 0, close: 1, no: 2, todo: 3 };
   const goal = (c: Course) => setTool("dream", { ...(t.dream ?? { why: "", sky: 0, ticks: [] }), uni: c.uni, course: c.course });
   const isGoal = (c: Course) => t.dream?.uni === c.uni && t.dream?.course === c.course;
@@ -129,6 +140,14 @@ export function RequirementChecker() {
             <div className="reqsub"><label>Total points (with core)<input type="number" min={0} max={45} value={m.ib.total || ""} onChange={(e) => save({ ib: { ...m.ib, total: Math.max(0, Math.min(45, Number(e.target.value) || 0)) } })} placeholder="e.g. 40" /></label></div>
           </div>
         )}
+        <div className="reqie">
+          <b>IELTS Academic</b>
+          {kid ? <>
+            <label>Overall<input type="number" step={0.5} min={0} max={9} value={kid.ielts?.o ?? ""} placeholder="e.g. 7.0" onChange={(e) => saveProfile({ ...kid, ielts: e.target.value === "" ? undefined : { o: +e.target.value, b: kid.ielts?.b ?? +e.target.value } })} /></label>
+            <label>Lowest skill<input type="number" step={0.5} min={0} max={9} value={kid.ielts?.b ?? ""} disabled={!kid.ielts} onChange={(e) => kid.ielts && saveProfile({ ...kid, ielts: { ...kid.ielts, b: +e.target.value } })} /></label>
+            <span className="note">{kid.ielts ? "Saved to the profile." : "Leave empty if you haven't taken it yet."}</span>
+          </> : <span className="note"><Link href="/profile">Add a profile</Link> to check IELTS too.</span>}
+        </div>
         <p className="note" style={{ margin: 0 }}>Use the grades your school predicts. Saved on this device{kid ? ` for ${kid.name}` : ""}. For US colleges there are no grade offers: see each college’s testing policy and the <Link href="/tools/applications">Applications tracker</Link>.</p>
       </section>
 
@@ -149,13 +168,14 @@ export function RequirementChecker() {
             <li key={c.id} className={`reqc s-${r.status}`}>
               <div className="reqtop">
                 <div><small>{c.uni}</small><h3>{c.course}</h3></div>
-                <span className="reqbadge">{r.status === "ok" ? (r.low ? "✓ In the offer range" : "✓ Meets the offer") : r.status === "close" ? (m.mode === "al" ? `Close: ${r.short} grade${r.short === 1 ? "" : "s"} short` : r.lines.filter((l) => l.ok === false).length > 1 || !r.short ? "Close" : `Close: ${r.short} point${r.short === 1 ? "" : "s"} short`) : r.status === "no" ? "Not yet" : m.mode === "ib" && !c.ib.total ? "Check the page" : "Add your grades"}</span>
+                <span className="reqbadge">{r.status === "ok" ? (r.low ? "✓ In the offer range" : "✓ Meets the offer") : r.status === "close" ? (!r.short && r.lines.some((l) => l.ok === false && l.t.startsWith("IELTS")) ? "Close: IELTS below" : m.mode === "al" ? `Close: ${r.short} grade${r.short === 1 ? "" : "s"} short` : r.lines.filter((l) => l.ok === false).length > 1 || !r.short ? "Close" : `Close: ${r.short} point${r.short === 1 ? "" : "s"} short`) : r.status === "no" ? "Not yet" : m.mode === "ib" && !c.ib.total ? "Check the page" : "Add your grades"}</span>
               </div>
               <p className="reqoffer">{m.mode === "al" ? c.al.text : c.ib.text}</p>
               {r.lines.length > 0 && <ul className="reqlines">{r.lines.map((l) => <li key={l.t} className={l.ok === true ? "y" : l.ok === false ? "n" : "q"}><span aria-hidden="true">{l.ok === true ? "✓" : l.ok === false ? "✗" : "?"}</span>{l.t}</li>)}</ul>}
               <div className="reqmeta">
                 {c.test && <span><b>Test:</b> <Link href="/tools/admissions-tests">{TEST[c.test] ?? c.test.toUpperCase()}</Link>{c.testNote ? `. ${c.testNote}` : ""}</span>}
                 {r.low && <span>Your grades are in the range; offers near the top of it are more common for competitive applicants.</span>}
+                {c.en && <span><b>English:</b> {c.en.o ? `IELTS ${c.en.o} overall, ${c.en.e} in each skill` : ""}{c.en.label ? `${c.en.o ? " · " : ""}${c.en.label}` : ""}{c.en.note ? `${c.en.o || c.en.label ? ". " : ""}${c.en.note}` : ""} <a href={EN_SRC[c.uni]} target="_blank" rel="noopener noreferrer">source ↗</a></span>}
                 {c.interview && <span><b>Interview:</b> {c.interview}</span>}
                 {c.colleges && <span>Colleges can ask for more than this minimum.</span>}
               </div>
@@ -169,6 +189,7 @@ export function RequirementChecker() {
                   <li>Talk to your teachers early: predicted grades are set from your work this year.</li>
                   <li>Plan revision for the subjects that are short. <Link href="/tools/revision">Revision planner →</Link></li>
                   <li>Keep this course and add a choice with a lower offer: UCAS gives you five.</li>
+                  {r.lines.some((l) => l.ok === false && l.t.startsWith("IELTS")) && <li>Your IELTS is below what this course asks for. You can retake it; book early so the result arrives before the offer deadline (usually by the summer).</li>}
                   {r.missing && <li>A required subject is missing. Ask your school whether you can still change, or look at related courses that don’t need it.</li>}
                 </ul>
               )}
@@ -176,7 +197,7 @@ export function RequirementChecker() {
           ))}
         </ul>
       )}
-      <p className="note">{data.note} Checked {new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} for {data.entry}. International students also need to meet an English language requirement: see each course page.</p>
+      <p className="note">{data.note} Checked {new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} for {data.entry}. IELTS scores are for IELTS Academic, taken in one sitting and usually within two years of the course start; most universities also accept other tests and some school qualifications.</p>
     </div>
   );
 }

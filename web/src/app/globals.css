@@ -1452,3 +1452,5 @@ button.scht{cursor:pointer}button.scht:hover b{color:var(--coral)}
 .reqmeta{display:grid;gap:2px;font-size:14px}
 .reqc .row{gap:14px}.reqc .mini{padding:0;min-height:32px}
 .reqhelp{margin:0;padding:12px 14px 12px 30px;border-radius:12px;background:var(--tint);font-size:14px;display:grid;gap:4px}
+.reqie{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.reqie b{align-self:center;font-size:14px}.reqie label{display:grid;gap:4px;font-size:13px;color:var(--soft)}.reqie input{width:96px;min-height:40px}
