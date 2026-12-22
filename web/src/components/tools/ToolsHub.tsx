@@ -36,6 +36,8 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   if (t.timeline) { const nx = upcoming(t.timeline, today, 6)[0]; status.timeline = nx ? `Next: ${nx.title} (${MONTHS[nx.m]} ${nx.y})` : `${t.timeline.events.length} marks`; } else status.timeline = "Make your plan";
   const nActs = t.acts?.length ?? 0;
   status["activity-log"] = nActs ? `${nActs} ${nActs === 1 ? "activity" : "activities"} logged` : "Nothing logged yet";
+  const psLen = (t.ps?.a ?? []).reduce((n, x) => n + [...x].length, 0), esW = t.essay?.text.trim() ? t.essay.text.trim().split(/\s+/).length : 0;
+  status.statement = psLen ? `UCAS: ${psLen.toLocaleString("en-GB")} / 4,000 characters` : esW ? `Common App essay: ${esW} words` : "Not started";
   status["daily-question"] = t.daily?.[today] != null ? "Answered today ✓" : "Today’s question is waiting";
   return (
     <div className="troute">

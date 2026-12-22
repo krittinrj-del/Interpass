@@ -57,6 +57,8 @@ export interface ToolsState {
   quiz?: { a: (number | null)[]; at: string }; // career quiz answers 0–4 per question
   parentNotes?: ParentNote[];       // 👍 and comments sent back by parents
   acts?: Activity[];                // Activity log
+  ps?: { a: [string, string, string]; course?: string; check?: number[] }; // UCAS personal statement: answers to the three questions
+  essay?: { p: number; text: string }; // Common App essay: prompt index (-1 = none yet) and draft
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
 /** A note from a parent: on one timeline block (ev) or a general message. r = reaction emoji, t = text. */

@@ -6,6 +6,7 @@ import { DailyQuestion, type DailyQ } from "@/components/tools/DailyQuestion";
 import { GradeCheck } from "@/components/tools/GradeCheck";
 import { Planner } from "@/components/tools/Planner";
 import { ActivityLog } from "@/components/tools/ActivityLog";
+import { StatementPlanner } from "@/components/tools/StatementPlanner";
 import { BeforeFly, type FlyData } from "@/components/tools/BeforeFly";
 import { MoneyAbroad, type Currencies } from "@/components/tools/MoneyAbroad";
 import { TestFinder, type AdmTest } from "@/components/tools/TestFinder";
@@ -54,6 +55,7 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
     money: <MoneyAbroad currencies={Object.fromEntries(Object.entries(cost.countries).map(([k, c]) => [k, { cur: c.cur, sym: c.sym, rate: c.rate }])) as Currencies} serverToday={today} />,
     "before-you-fly": <BeforeFly data={fly as FlyData} serverToday={today} />,
     "activity-log": <ActivityLog serverToday={today} books={reading.books.map((b) => ({ id: b.id, title: b.title, author: b.author }))} />,
+    statement: <StatementPlanner />,
     applications: <Tracker templates={templates} serverToday={today} />,
     grades: <GradeCheck tariff={tariff as Record<string, number>} />,
     "thai-time": <ThaiTime presets={presets} serverToday={today} />,
