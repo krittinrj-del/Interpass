@@ -1,7 +1,7 @@
 {
  "checked": "2026-12-22",
  "entry": "2027 entry",
- "note": "Minimum or standard offers from each university's own course page. Cambridge colleges and some departments can ask for more; always read the course page before you apply.",
+ "note": "Typical, minimum or standard offers from each university's own course page. Cambridge colleges and some departments can ask for more; always read the course page before you apply.",
  "courses": [
   {
    "id": "ox-eng",
@@ -743,6 +743,399 @@
    "test": "ucat",
    "interview": "Shortlisted applicants are interviewed.",
    "url": "https://www.ucl.ac.uk/medical-sciences/divisions/medical-school/study/undergraduate/mbbs-admissions/entry-requirements/2027-entry"
+  },
+  {
+   "id": "kcl-med",
+   "uni": "KCL",
+   "course": "Medicine",
+   "area": "med",
+   "al": {
+    "offer": "A*AA",
+    "need": [
+     {
+      "s": [
+       "Biology"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": "A"
+     }
+    ],
+    "text": "A*AA, including A in Biology and Chemistry."
+   },
+   "ib": {
+    "total": 38,
+    "hl": "",
+    "need": [
+     {
+      "s": [
+       "Biology"
+      ],
+      "g": 6
+     },
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": 6
+     }
+    ],
+    "text": "38 (including TOK/EE), with 6 in HL Biology and HL Chemistry."
+   },
+   "test": "ucat",
+   "testNote": "No minimum UCAT score was applied in the last cycle; applicants are ranked on UCAT, GCSEs and widening-participation indicators.",
+   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/medicine-mbbs/requirements"
+  },
+  {
+   "id": "kcl-law",
+   "uni": "KCL",
+   "course": "Law (LLB)",
+   "area": "law",
+   "al": {
+    "offer": "A*AA",
+    "need": [],
+    "text": "A*AA. No resits, except with significant mitigating circumstances."
+   },
+   "ib": {
+    "total": 38,
+    "hl": "766",
+    "need": [],
+    "text": "38 (including TOK/EE) or 19 points from three HL subjects."
+   },
+   "test": "lnat",
+   "testNote": "Sit the LNAT by 31 December, or the application is not considered further.",
+   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/law-llb/entry-requirements"
+  },
+  {
+   "id": "kcl-cs",
+   "uni": "KCL",
+   "course": "Computer Science",
+   "area": "cs",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths",
+       "Further Maths"
+      ],
+      "g": "A",
+      "n": 1
+     }
+    ],
+    "text": "A*A*A, including A in Maths or Further Maths."
+   },
+   "ib": {
+    "total": 39,
+    "hl": "776",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 6
+     }
+    ],
+    "text": "39 or 20 points from three HL subjects, with 6 in HL Maths (Analysis and Approaches)."
+   },
+   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/computer-science-bsc/requirements"
+  },
+  {
+   "id": "kcl-econ",
+   "uni": "KCL",
+   "course": "Economics",
+   "area": "econ",
+   "al": {
+    "offer": "A*AA",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A"
+     }
+    ],
+    "text": "A*AA, including A in Maths."
+   },
+   "ib": {
+    "total": 38,
+    "hl": "",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 6
+     }
+    ],
+    "text": "38, with 6 in HL Maths (either course)."
+   },
+   "url": "https://www.kcl.ac.uk/study/undergraduate/courses/economics-bsc/entry-requirements"
+  },
+  {
+   "id": "ed-med",
+   "uni": "Edinburgh",
+   "course": "Medicine",
+   "area": "med",
+   "al": {
+    "offer": "AAA",
+    "need": [
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Biology",
+       "Maths",
+       "Further Maths",
+       "Physics"
+      ],
+      "g": "A",
+      "n": 1
+     }
+    ],
+    "text": "AAA in one sitting, with Chemistry and one of Biology, Maths, Further Maths or Physics. GCSE A/7 in Biology, Chemistry, English and Maths."
+   },
+   "ib": {
+    "total": 38,
+    "hl": "666",
+    "need": [
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": 1
+     },
+     {
+      "s": [
+       "Biology",
+       "Maths",
+       "Physics"
+      ],
+      "g": 1,
+      "n": 1
+     }
+    ],
+    "text": "38 with 666 at HL, including Chemistry and one of Biology, Maths or Physics."
+   },
+   "test": "ucat",
+   "testNote": "For 2027 entry the minimum UCAT total is 1850, and SJT Band 4 is not accepted.",
+   "url": "https://study.ed.ac.uk/programmes/undergraduate/354-mbchb-medicine-6-year-programme/entry-requirements"
+  },
+  {
+   "id": "ed-cs",
+   "uni": "Edinburgh",
+   "course": "Computer Science",
+   "area": "cs",
+   "al": {
+    "offer": "AAB",
+    "top": "A*A*A*",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A"
+     }
+    ],
+    "text": "Recent offers range from A*A*A* to AAB, with Maths at A."
+   },
+   "ib": {
+    "total": 34,
+    "top": 43,
+    "hl": "665",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 6
+     }
+    ],
+    "text": "Recent offers range from 43 (777 at HL) to 34 (665 at HL), with 6 in HL Maths (Analysis and Approaches) and SL English at 5."
+   },
+   "url": "https://study.ed.ac.uk/programmes/undergraduate/57-computer-science/entry-requirements"
+  },
+  {
+   "id": "wa-econ",
+   "uni": "Warwick",
+   "course": "Economics",
+   "area": "econ",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "E"
+     }
+    ],
+    "text": "Warwick says 2027 requirements are under review. For 2026 entry the offer was A*A*A with Maths; high TMUA scorers can get a lower offer."
+   },
+   "ib": {
+    "total": 38,
+    "hl": "",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 6
+     }
+    ],
+    "text": "38, with 6 in HL Maths."
+   },
+   "test": "tmua",
+   "testNote": "Optional, but a high score can lower your offer.",
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-economics/"
+  },
+  {
+   "id": "wa-maths",
+   "uni": "Warwick",
+   "course": "Mathematics",
+   "area": "maths",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A*"
+     },
+     {
+      "s": [
+       "Further Maths"
+      ],
+      "g": "A*"
+     }
+    ],
+    "text": "A* in Maths and Further Maths and A in a third subject."
+   },
+   "ib": {
+    "total": 39,
+    "hl": "666",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 6
+     }
+    ],
+    "text": "39 with 666 at HL, including HL Maths (Analysis and Approaches)."
+   },
+   "test": "tmua",
+   "testNote": "Most applicants take the TMUA (most offers last cycle went to scores of 5.0 and above). Without it, offers ask for grade 2 in any STEP paper.",
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-mathematics/"
+  },
+  {
+   "id": "wa-cs",
+   "uni": "Warwick",
+   "course": "Computer Science",
+   "area": "cs",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A*"
+     }
+    ],
+    "text": "A*A*A, with A* in Maths. Further Maths is not essential."
+   },
+   "ib": {
+    "total": 39,
+    "hl": "766",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 7
+     }
+    ],
+    "text": "39 with 766 at HL, including 7 in HL Maths (Analysis and Approaches)."
+   },
+   "test": "tmua",
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-computer-science/"
+  },
+  {
+   "id": "wa-eng",
+   "uni": "Warwick",
+   "course": "Engineering",
+   "area": "eng",
+   "al": {
+    "offer": "A*AA",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "E"
+     },
+     {
+      "s": [
+       "Physics"
+      ],
+      "g": "E"
+     }
+    ],
+    "text": "A*AA, with Maths and Physics (applicants with only one of them may be considered)."
+   },
+   "ib": {
+    "total": 0,
+    "hl": "",
+    "need": [],
+    "text": "The IB offer is not listed on the course page we checked: ask Warwick or see the course page."
+   },
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/meng-engineering/"
+  },
+  {
+   "id": "wa-law",
+   "uni": "Warwick",
+   "course": "Law (LLB)",
+   "area": "law",
+   "al": {
+    "offer": "A*AA",
+    "need": [],
+    "text": "A*AA, with GCSE Maths at 4/C and English Language at 6/B. No LNAT."
+   },
+   "ib": {
+    "total": 38,
+    "hl": "",
+    "need": [],
+    "text": "38. No LNAT."
+   },
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/llb-law/"
+  },
+  {
+   "id": "wa-ppe",
+   "uni": "Warwick",
+   "course": "Philosophy, Politics and Economics",
+   "area": "econ",
+   "al": {
+    "offer": "A*AA",
+    "need": [],
+    "text": "A*AA, with GCSE Maths at 7/A."
+   },
+   "ib": {
+    "total": 38,
+    "hl": "",
+    "need": [],
+    "text": "38, with 4 in HL Maths or 5 in SL Maths."
+   },
+   "url": "https://warwick.ac.uk/study/undergraduate/courses/ba-bsc-philosophy-politics-economics/"
   }
  ]
 }

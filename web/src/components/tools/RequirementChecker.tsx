@@ -9,9 +9,9 @@ import { checkAL, checkHL } from "./GradeCheck";
 
 interface Need { s: string[]; g: string | number; n?: number; ifTaken?: boolean; ifOffered?: boolean }
 interface Course {
-  id: string; uni: string; course: string; area: string; url: string; test?: string; interview?: string; colleges?: boolean;
-  al: { offer: string; need: Need[]; text: string; alt?: { offer: string; need: Need[] } }; // alt = the offer with four A-levels
-  ib: { total: number; label?: string; hl: string; need: Need[]; text: string };
+  id: string; uni: string; course: string; area: string; url: string; test?: string; testNote?: string; interview?: string; colleges?: boolean;
+  al: { offer: string; top?: string; need: Need[]; text: string; alt?: { offer: string; need: Need[] } }; // alt = the offer with four A-levels
+  ib: { total: number; top?: number; label?: string; hl: string; need: Need[]; text: string }; // total 0 = no IB offer listed; top = the top of an offer range
 }
 const COURSES = data.courses as Course[];
 const UNIS = [...new Set(COURSES.map((c) => c.uni))];
@@ -34,15 +34,17 @@ function check(c: Course, m: Mine): ReturnType<typeof check1> {
   }
   return check1(c, m);
 }
-function check1(c: Course, m: Mine): { lines: Line[]; status: "ok" | "close" | "no" | "todo"; short: number; missing: boolean } {
+function check1(c: Course, m: Mine): { lines: Line[]; status: "ok" | "close" | "no" | "todo"; short: number; missing: boolean; low?: boolean } {
   const lines: Line[] = [];
-  let short = 0, missing = false;
+  let short = 0, missing = false, low = false; // low = meets a range's lower end but not its top
+  if (m.mode === "ib" && !c.ib.total) return { lines: [{ t: "IB offer: see the course page", ok: null }], status: "todo", short, missing };
   if (m.mode === "al") {
     const xs = m.al.filter((x) => x.s && x.g);
     if (!xs.length) return { lines, status: "todo", short, missing };
     const r = checkAL(xs.map((x) => x.g), c.al.offer);
     short = r.rows.reduce((n, x) => n + Math.max(0, rank(x.need) - rank(x.have)), 0);
-    lines.push({ t: `Grades ${c.al.offer}: you're predicted ${[...xs].sort((a, b) => rank(b.g) - rank(a.g)).map((x) => x.g).join("")}`, ok: r.ok });
+    if (c.al.top) low = !checkAL(xs.map((x) => x.g), c.al.top).ok;
+    lines.push({ t: `Grades ${c.al.top ? `${c.al.top} to ${c.al.offer}` : c.al.offer}: you're predicted ${[...xs].sort((a, b) => rank(b.g) - rank(a.g)).map((x) => x.g).join("")}`, ok: r.ok });
     for (const nd of c.al.need) {
       const g = String(nd.g), n = nd.n ?? 1;
       const have = xs.filter((x) => nd.s.includes(x.s));
@@ -58,7 +60,8 @@ function check1(c: Course, m: Mine): { lines: Line[]; status: "ok" | "close" | "
     if (!m.ib.total && !hl.length) return { lines, status: "todo", short, missing };
     const okT = m.ib.total >= c.ib.total;
     short = Math.max(0, c.ib.total - m.ib.total);
-    lines.push({ t: `${c.ib.label ?? c.ib.total} points: you're predicted ${m.ib.total || "?"}`, ok: m.ib.total ? okT : null });
+    if (c.ib.top) low = m.ib.total < c.ib.top;
+    lines.push({ t: `${c.ib.top ? `${c.ib.top} to ${c.ib.total}` : c.ib.label ?? c.ib.total} points: you're predicted ${m.ib.total || "?"}`, ok: m.ib.total ? okT : null });
     if (c.ib.hl) { const h = checkHL(hl.map((x) => x.g), c.ib.hl); lines.push({ t: `HL ${c.ib.hl}: you have ${[...hl].sort((a, b) => b.g - a.g).map((x) => x.g).join("") || "?"}`, ok: hl.length ? h.ok : null }); }
     for (const nd of c.ib.need) {
       const g = Number(nd.g), n = nd.n ?? 1;
@@ -69,7 +72,7 @@ function check1(c: Course, m: Mine): { lines: Line[]; status: "ok" | "close" | "
   }
   const bad = lines.filter((l) => l.ok === false);
   const status = !bad.length ? "ok" : !missing && short <= 2 ? "close" : "no";
-  return { lines, status, short, missing };
+  return { lines, status, short, missing, low };
 }
 
 export function RequirementChecker() {
@@ -146,12 +149,13 @@ export function RequirementChecker() {
             <li key={c.id} className={`reqc s-${r.status}`}>
               <div className="reqtop">
                 <div><small>{c.uni}</small><h3>{c.course}</h3></div>
-                <span className="reqbadge">{r.status === "ok" ? "✓ Meets the offer" : r.status === "close" ? (m.mode === "al" ? `Close: ${r.short} grade${r.short === 1 ? "" : "s"} short` : r.lines.filter((l) => l.ok === false).length > 1 || !r.short ? "Close" : `Close: ${r.short} point${r.short === 1 ? "" : "s"} short`) : r.status === "no" ? "Not yet" : "Add your grades"}</span>
+                <span className="reqbadge">{r.status === "ok" ? (r.low ? "✓ In the offer range" : "✓ Meets the offer") : r.status === "close" ? (m.mode === "al" ? `Close: ${r.short} grade${r.short === 1 ? "" : "s"} short` : r.lines.filter((l) => l.ok === false).length > 1 || !r.short ? "Close" : `Close: ${r.short} point${r.short === 1 ? "" : "s"} short`) : r.status === "no" ? "Not yet" : m.mode === "ib" && !c.ib.total ? "Check the page" : "Add your grades"}</span>
               </div>
               <p className="reqoffer">{m.mode === "al" ? c.al.text : c.ib.text}</p>
               {r.lines.length > 0 && <ul className="reqlines">{r.lines.map((l) => <li key={l.t} className={l.ok === true ? "y" : l.ok === false ? "n" : "q"}><span aria-hidden="true">{l.ok === true ? "✓" : l.ok === false ? "✗" : "?"}</span>{l.t}</li>)}</ul>}
               <div className="reqmeta">
-                {c.test && <span><b>Test:</b> <Link href="/tools/admissions-tests">{TEST[c.test] ?? c.test.toUpperCase()}</Link></span>}
+                {c.test && <span><b>Test:</b> <Link href="/tools/admissions-tests">{TEST[c.test] ?? c.test.toUpperCase()}</Link>{c.testNote ? `. ${c.testNote}` : ""}</span>}
+                {r.low && <span>Your grades are in the range; offers near the top of it are more common for competitive applicants.</span>}
                 {c.interview && <span><b>Interview:</b> {c.interview}</span>}
                 {c.colleges && <span>Colleges can ask for more than this minimum.</span>}
               </div>

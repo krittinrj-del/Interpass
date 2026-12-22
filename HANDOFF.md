@@ -163,7 +163,7 @@ npm run cf:preview
 - `lib/goal.ts`: parts and checks per route (UK, IB, US). Checks tick themselves from the tools where possible; the rest are ticked by hand into `tools.dream.ticks` ("part.check").
 - `lib/goal-scene.ts`: an original pen-and-watercolour scene drawn in code. It is a stand-in until commissioned paintings arrive (one per university, in layers). Each activity kind in the log adds one detail; the student picks the sky.
 - `components/tools/GoalPainting.tsx`: canvas reveal from the ground up in a per-student seeded pattern; new progress since the last visit (`ip-goal-seen-v1`, per device) paints in wet, then dries. Respects reduced motion.
-- `lib/goal-art.ts`: list of commissioned paintings (one finished square watercolour per university, optional transparent detail layers per activity kind). The pencil stage is generated from the painting in the browser. Only add art InterPass owns or has a licence for.
+- `lib/goal-art.ts`: list of commissioned paintings (one finished square watercolour per university, optional transparent detail layers per activity kind). The pencil stage is generated from the painting in the browser. Only add art InterPass owns or has a licence for. Prompts for generating the paintings and detail layers: `docs/goal-art-prompts.md`.
 - Fairness: every check counts the same, a free activity earns the same detail as a paid one, no leaderboard.
 
 ## Timeline calendar (`/tools/timeline`)
@@ -172,5 +172,5 @@ npm run cf:preview
 - Side panel: selected item (with UCAS 18:00 UK time converted to Thai time, calendar reminder, add to plan), Coming up, busy weeks (big dates within 7 days), ideas for the month.
 
 ## Course requirements (`/tools/requirements`)
-- Data: `data/course-requirements.json` (18 courses at Oxford, Cambridge, Imperial, LSE, UCL; checked 22 Dec 2026 for 2027 entry from each course page). Each has the A-Level offer with subject needs (`n` = how many of the list, `ifTaken`/`ifOffered` = advisory), an optional four-A-Level `alt` offer, the IB total and HL pattern, the admissions test id (from `admissions-tests.json`) and the course URL.
+- Data: `data/course-requirements.json` (30 courses at Oxford, Cambridge, Imperial, LSE, UCL, KCL, Edinburgh, Warwick; checked 22 Dec 2026 for 2027 entry from each course page). Each has the A-Level offer with subject needs (`n` = how many of the list, `ifTaken`/`ifOffered` = advisory), an optional four-A-Level `alt` offer, an optional `top` for offer ranges (Edinburgh), `ib.total: 0` when no IB offer is listed, a `testNote`, the IB total and HL pattern, the admissions test id (from `admissions-tests.json`) and the course URL.
 - Component: `components/tools/RequirementChecker.tsx`, grades in `tools.req` (prefilled from the profile subjects and the Grade checker). Re-check the data every summer when universities publish the next cycle.
