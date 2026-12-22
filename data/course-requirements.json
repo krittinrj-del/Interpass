@@ -1,0 +1,748 @@
+{
+ "checked": "2026-12-22",
+ "entry": "2027 entry",
+ "note": "Minimum or standard offers from each university's own course page. Cambridge colleges and some departments can ask for more; always read the course page before you apply.",
+ "courses": [
+  {
+   "id": "ox-eng",
+   "uni": "Oxford",
+   "course": "Engineering Science",
+   "area": "eng",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Physics"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Maths",
+       "Further Maths",
+       "Physics"
+      ],
+      "g": "A*",
+      "n": 2
+     }
+    ],
+    "text": "A*A*A, including Maths and Physics. The two A*s must be in Maths, Further Maths or Physics."
+   },
+   "ib": {
+    "total": 40,
+    "hl": "776",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 7
+     },
+     {
+      "s": [
+       "Physics"
+      ],
+      "g": 7
+     }
+    ],
+    "text": "40 (including core) with 776 at HL, with 7s in HL Maths and Physics."
+   },
+   "test": "esat",
+   "interview": "Shortlisted applicants are interviewed in December.",
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/engineering-science"
+  },
+  {
+   "id": "ox-maths",
+   "uni": "Oxford",
+   "course": "Mathematics",
+   "area": "maths",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A*"
+     },
+     {
+      "s": [
+       "Further Maths"
+      ],
+      "g": "A*",
+      "ifTaken": true
+     }
+    ],
+    "text": "A*A*A, with A*s in Maths and Further Maths. Without Further Maths at your school: A*AA with A* in Maths."
+   },
+   "ib": {
+    "total": 39,
+    "hl": "766",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 7
+     }
+    ],
+    "text": "39 (including core) with 766 at HL, with 7 in HL Maths."
+   },
+   "test": "tmua",
+   "interview": "Shortlisted applicants are interviewed in December.",
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics"
+  },
+  {
+   "id": "ox-cs",
+   "uni": "Oxford",
+   "course": "Computer Science",
+   "area": "cs",
+   "al": {
+    "offer": "A*AA",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Further Maths"
+      ],
+      "g": "A",
+      "ifTaken": true
+     },
+     {
+      "s": [
+       "Maths",
+       "Further Maths"
+      ],
+      "g": "A*",
+      "n": 1
+     }
+    ],
+    "text": "A*AA, with A*A in Maths and Further Maths in either order. Without Further Maths: A*AA with A* in Maths."
+   },
+   "ib": {
+    "total": 39,
+    "hl": "766",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 7
+     }
+    ],
+    "text": "39 (including core) with 766 at HL, with 7 in HL Maths."
+   },
+   "test": "tmua",
+   "interview": "Shortlisted applicants are interviewed in December.",
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/computer-science"
+  },
+  {
+   "id": "ox-med",
+   "uni": "Oxford",
+   "course": "Medicine",
+   "area": "med",
+   "al": {
+    "offer": "A*AA",
+    "need": [
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Biology",
+       "Physics",
+       "Maths",
+       "Further Maths"
+      ],
+      "g": "A",
+      "n": 1
+     }
+    ],
+    "text": "A*AA, with at least an A in Chemistry and in one of Biology, Physics, Maths or Further Maths."
+   },
+   "ib": {
+    "total": 39,
+    "hl": "766",
+    "need": [
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": 1
+     },
+     {
+      "s": [
+       "Biology",
+       "Physics",
+       "Maths"
+      ],
+      "g": 1,
+      "n": 1
+     }
+    ],
+    "text": "39 (including core) with 766 at HL, including HL Chemistry and one of Biology, Physics or Maths."
+   },
+   "test": "ucat",
+   "interview": "Shortlisted applicants are interviewed in December.",
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/medicine"
+  },
+  {
+   "id": "ox-ppe",
+   "uni": "Oxford",
+   "course": "Philosophy, Politics and Economics",
+   "area": "econ",
+   "al": {
+    "offer": "AAA",
+    "need": [],
+    "text": "AAA. No subjects are required; Maths is recommended."
+   },
+   "ib": {
+    "total": 39,
+    "hl": "766",
+    "need": [],
+    "text": "39 (including core) with 766 at HL."
+   },
+   "test": "tara",
+   "interview": "Shortlisted applicants are interviewed in December.",
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/philosophy-politics-and-economics"
+  },
+  {
+   "id": "ox-law",
+   "uni": "Oxford",
+   "course": "Law (Jurisprudence)",
+   "area": "law",
+   "al": {
+    "offer": "AAA",
+    "need": [],
+    "text": "AAA. No subjects are required."
+   },
+   "ib": {
+    "total": 38,
+    "hl": "666",
+    "need": [],
+    "text": "38 (including core) with 666 at HL."
+   },
+   "test": "lnat",
+   "interview": "Shortlisted applicants are interviewed in December.",
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/law-jurisprudence"
+  },
+  {
+   "id": "cam-eng",
+   "uni": "Cambridge",
+   "course": "Engineering",
+   "area": "eng",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Physics"
+      ],
+      "g": "A"
+     }
+    ],
+    "text": "A*A*A, with Maths and Physics. Further Maths is strongly encouraged, and the A*s are usually expected in Further Maths and Physics."
+   },
+   "ib": {
+    "total": 41,
+    "label": "41–42",
+    "hl": "776",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 1
+     },
+     {
+      "s": [
+       "Physics"
+      ],
+      "g": 1
+     }
+    ],
+    "text": "41–42 with 776 at HL, including Maths and Physics (the department usually asks for 7s in both)."
+   },
+   "test": "esat",
+   "interview": "Most applicants are interviewed.",
+   "colleges": true,
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/engineering-ba-hons-meng"
+  },
+  {
+   "id": "cam-med",
+   "uni": "Cambridge",
+   "course": "Medicine",
+   "area": "med",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": "E"
+     },
+     {
+      "s": [
+       "Biology",
+       "Maths",
+       "Further Maths",
+       "Physics"
+      ],
+      "g": "E",
+      "n": 2
+     }
+    ],
+    "text": "A*A*A, with Chemistry and two of Biology, Maths, Further Maths or Physics."
+   },
+   "ib": {
+    "total": 41,
+    "label": "41–42",
+    "hl": "776",
+    "need": [
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": 1
+     }
+    ],
+    "text": "41–42 with 776 at HL, including Chemistry."
+   },
+   "test": "ucat",
+   "interview": "Most applicants are interviewed.",
+   "colleges": true,
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/medicine-mb-bchir"
+  },
+  {
+   "id": "cam-cs",
+   "uni": "Cambridge",
+   "course": "Computer Science",
+   "area": "cs",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Further Maths"
+      ],
+      "g": "A",
+      "ifOffered": true
+     }
+    ],
+    "text": "A*A*A, with Maths, and Further Maths if your school offers it."
+   },
+   "ib": {
+    "total": 41,
+    "label": "41–42",
+    "hl": "776",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 1
+     }
+    ],
+    "text": "41–42 with 776 at HL, including HL Maths (Analysis and Approaches)."
+   },
+   "test": "tmua",
+   "interview": "Most applicants are interviewed.",
+   "colleges": true,
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/computer-science-ba-hons-meng"
+  },
+  {
+   "id": "cam-econ",
+   "uni": "Cambridge",
+   "course": "Economics",
+   "area": "econ",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A"
+     }
+    ],
+    "text": "A*A*A, with Maths. Further Maths is recommended, and most successful applicants took it."
+   },
+   "ib": {
+    "total": 41,
+    "label": "41–42",
+    "hl": "776",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 1
+     }
+    ],
+    "text": "41–42 with 776 at HL, including HL Maths (Analysis and Approaches)."
+   },
+   "test": "tmua",
+   "interview": "Most applicants are interviewed.",
+   "colleges": true,
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons"
+  },
+  {
+   "id": "cam-law",
+   "uni": "Cambridge",
+   "course": "Law",
+   "area": "law",
+   "al": {
+    "offer": "A*AA",
+    "need": [],
+    "text": "A*AA. No subjects are required. Some colleges ask for A*A*A."
+   },
+   "ib": {
+    "total": 41,
+    "label": "41–42",
+    "hl": "776",
+    "need": [],
+    "text": "41–42 with 776 at HL."
+   },
+   "test": "lnat",
+   "interview": "Most applicants are interviewed.",
+   "colleges": true,
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/law-ba-hons"
+  },
+  {
+   "id": "cam-natsci",
+   "uni": "Cambridge",
+   "course": "Natural Sciences",
+   "area": "sci",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "E"
+     },
+     {
+      "s": [
+       "Biology",
+       "Chemistry",
+       "Further Maths",
+       "Physics"
+      ],
+      "g": "E",
+      "n": 2
+     }
+    ],
+    "text": "A*A*A, with Maths and two of Biology, Chemistry, Further Maths or Physics."
+   },
+   "ib": {
+    "total": 41,
+    "label": "41–42",
+    "hl": "776",
+    "need": [],
+    "text": "41–42 with 776 at HL. Maths is needed; colleges differ on HL or SL, so check yours."
+   },
+   "test": "esat",
+   "interview": "Most applicants are interviewed.",
+   "colleges": true,
+   "url": "https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences-ba-hons-msci"
+  },
+  {
+   "id": "ic-mech",
+   "uni": "Imperial",
+   "course": "Mechanical Engineering",
+   "area": "eng",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A*"
+     },
+     {
+      "s": [
+       "Physics"
+      ],
+      "g": "A*"
+     }
+    ],
+    "text": "Minimum A*A*A (A* in Maths and Physics) or A*AAA. Typical offer: A*A*A*.",
+    "alt": {
+     "offer": "A*AAA",
+     "need": [
+      {
+       "s": [
+        "Maths"
+       ],
+       "g": "A*"
+      },
+      {
+       "s": [
+        "Physics"
+       ],
+       "g": "A"
+      }
+     ]
+    }
+   },
+   "ib": {
+    "total": 40,
+    "hl": "",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 6
+     },
+     {
+      "s": [
+       "Physics"
+      ],
+      "g": 6
+     }
+    ],
+    "text": "Minimum 40 with 6 in HL Maths and HL Physics. Typical offer: 40 with 7s in both."
+   },
+   "test": "esat",
+   "interview": "Shortlisted applicants are invited to interview.",
+   "url": "https://www.imperial.ac.uk/study/courses/undergraduate/mechanical-engineering/"
+  },
+  {
+   "id": "ic-comp",
+   "uni": "Imperial",
+   "course": "Computing",
+   "area": "cs",
+   "al": {
+    "offer": "A*A*A",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A*"
+     }
+    ],
+    "text": "Minimum A*A*A or A*AAA, with A* in Maths. Further Maths preferred. Typical offer: A*A*A*.",
+    "alt": {
+     "offer": "A*AAA",
+     "need": [
+      {
+       "s": [
+        "Maths"
+       ],
+       "g": "A*"
+      }
+     ]
+    }
+   },
+   "ib": {
+    "total": 41,
+    "hl": "77",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 7
+     }
+    ],
+    "text": "Minimum 41 with 7 in HL Maths and 7 in another relevant HL subject. Typical offer: 42."
+   },
+   "test": "tmua",
+   "interview": "Shortlisted applicants are invited to interview.",
+   "url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/"
+  },
+  {
+   "id": "ic-med",
+   "uni": "Imperial",
+   "course": "Medicine",
+   "area": "med",
+   "al": {
+    "offer": "A*AA",
+    "need": [
+     {
+      "s": [
+       "Biology"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Biology",
+       "Chemistry"
+      ],
+      "g": "A*",
+      "n": 1
+     }
+    ],
+    "text": "A*AA, with A* and A in Biology and Chemistry, and an A in a third subject."
+   },
+   "ib": {
+    "total": 38,
+    "hl": "",
+    "need": [
+     {
+      "s": [
+       "Biology"
+      ],
+      "g": 6
+     },
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": 6
+     }
+    ],
+    "text": "Minimum 38 with 6 in HL Biology and HL Chemistry. Typical offer: 39."
+   },
+   "test": "ucat",
+   "interview": "Applicants are invited to interview on predicted grades and UCAT score.",
+   "url": "https://www.imperial.ac.uk/study/courses/undergraduate/medicine/"
+  },
+  {
+   "id": "lse-econ",
+   "uni": "LSE",
+   "course": "Economics",
+   "area": "econ",
+   "al": {
+    "offer": "A*AA",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": "A*"
+     }
+    ],
+    "text": "A*AA, with A* in Maths."
+   },
+   "ib": {
+    "total": 39,
+    "hl": "766",
+    "need": [
+     {
+      "s": [
+       "Maths"
+      ],
+      "g": 7
+     }
+    ],
+    "text": "39 with 766 at HL, with 7 in HL Maths."
+   },
+   "test": "tmua",
+   "url": "https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics"
+  },
+  {
+   "id": "lse-law",
+   "uni": "LSE",
+   "course": "Laws (LLB)",
+   "area": "law",
+   "al": {
+    "offer": "A*AA",
+    "need": [],
+    "text": "A*AA, with at least two traditional academic subjects."
+   },
+   "ib": {
+    "total": 37,
+    "label": "37–39",
+    "hl": "666",
+    "need": [],
+    "text": "LSE's usual IB range is 37–39 with 666 or 766 at HL; check the course page for this course's figure."
+   },
+   "test": "lnat",
+   "url": "https://www.lse.ac.uk/study-at-lse/undergraduate/llb-bachelor-of-laws"
+  },
+  {
+   "id": "ucl-med",
+   "uni": "UCL",
+   "course": "Medicine",
+   "area": "med",
+   "al": {
+    "offer": "A*AA",
+    "need": [
+     {
+      "s": [
+       "Biology"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": "A"
+     },
+     {
+      "s": [
+       "Biology",
+       "Chemistry"
+      ],
+      "g": "A*",
+      "n": 1
+     }
+    ],
+    "text": "A*AA, including A*A in Chemistry and Biology in either order."
+   },
+   "ib": {
+    "total": 39,
+    "hl": "766",
+    "need": [
+     {
+      "s": [
+       "Biology"
+      ],
+      "g": 6
+     },
+     {
+      "s": [
+       "Chemistry"
+      ],
+      "g": 6
+     }
+    ],
+    "text": "39, with at least 19 points from three HL subjects including Biology and Chemistry (6 and 7, either order). No subject below 5."
+   },
+   "test": "ucat",
+   "interview": "Shortlisted applicants are interviewed.",
+   "url": "https://www.ucl.ac.uk/medical-sciences/divisions/medical-school/study/undergraduate/mbbs-admissions/entry-requirements/2027-entry"
+  }
+ ]
+}

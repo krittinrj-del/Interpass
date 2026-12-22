@@ -8,6 +8,7 @@ import { Planner } from "@/components/tools/Planner";
 import { ActivityLog } from "@/components/tools/ActivityLog";
 import { StatementPlanner } from "@/components/tools/StatementPlanner";
 import { GoalPainting } from "@/components/tools/GoalPainting";
+import { RequirementChecker } from "@/components/tools/RequirementChecker";
 import { BeforeFly, type FlyData } from "@/components/tools/BeforeFly";
 import { MoneyAbroad, type Currencies } from "@/components/tools/MoneyAbroad";
 import { TestFinder, type AdmTest } from "@/components/tools/TestFinder";
@@ -58,6 +59,7 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
     "activity-log": <ActivityLog serverToday={today} books={reading.books.map((b) => ({ id: b.id, title: b.title, author: b.author }))} />,
     goal: <GoalPainting serverToday={today} ucasMain={getEvents().find((e) => /UCAS main/.test(e.title))?.date} />,
     statement: <StatementPlanner />,
+    requirements: <RequirementChecker />,
     applications: <Tracker templates={templates} serverToday={today} />,
     grades: <GradeCheck tariff={tariff as Record<string, number>} />,
     "thai-time": <ThaiTime presets={presets} serverToday={today} />,

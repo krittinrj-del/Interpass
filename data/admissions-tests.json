@@ -39,7 +39,7 @@
    ],
    "unis": [
     { "uni": "Cambridge", "courses": "Engineering, Natural Sciences, Chemical Engineering and Biotechnology, Veterinary Medicine", "sitting": "October only" },
-    { "uni": "Oxford", "courses": "Physics (and Physics and Philosophy)", "sitting": "October only" },
+    { "uni": "Oxford", "courses": "Engineering Science, Physics (and Physics and Philosophy)", "sitting": "October only" },
     { "uni": "Imperial", "courses": "Most engineering degrees (Aeronautics, Chemical, Civil, Design, Electrical, Mechanical), Physics and some Life Sciences", "sitting": "Check the course page" }
    ],
    "src": [

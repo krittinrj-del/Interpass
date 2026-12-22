@@ -58,6 +58,7 @@ export interface ToolsState {
   parentNotes?: ParentNote[];       // 👍 and comments sent back by parents
   acts?: Activity[];                // Activity log
   ps?: { a: [string, string, string]; course?: string; check?: number[] }; // UCAS personal statement: answers to the three questions
+  req?: { mode: "al" | "ib"; al: { s: string; g: string }[]; ib: { total: number; hl: { s: string; g: number }[] } }; // Course requirement checker
   dream?: { uni: string; course: string; why: string; sky: number; ticks: string[]; since?: string }; // "My goal" painting: the goal and checks ticked by hand ("part.check")
   essay?: { p: number; text: string }; // Common App essay: prompt index (-1 = none yet) and draft
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };

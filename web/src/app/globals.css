@@ -1424,3 +1424,31 @@ button.scht{cursor:pointer}button.scht:hover b{color:var(--coral)}
   .tcbar .seg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
 }
 @media print{.tcside,.tcstrip,.tcbar,.tclegend{display:none}}
+
+/* ---------- Course requirement checker ---------- */
+.req{display:grid;gap:18px}
+.reqmine{display:grid;gap:12px}
+.reqhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.reqhead h2{margin:0;font-size:20px}
+.reqhead .seg{margin:0}.reqhead .seg button{white-space:nowrap;padding:6px 14px}
+.reqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.reqsub{display:grid;grid-template-columns:1fr 84px;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.reqsub:has(input){grid-template-columns:1fr}
+.reqsub label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.reqsub select,.reqsub input{min-height:40px}
+.reqfilters{display:grid;gap:8px}
+.reqlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.reqc{display:grid;gap:10px;align-content:start;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line)}
+.reqc.s-ok{border-top-color:var(--ok)}.reqc.s-close{border-top-color:var(--warn)}.reqc.s-no{border-top-color:var(--coral)}
+.reqtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.reqtop small{color:var(--soft);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.reqtop h3{margin:2px 0 0;font-size:19px;line-height:1.2}
+.reqbadge{flex:none;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--tint);white-space:nowrap}
+.s-ok .reqbadge{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.s-close .reqbadge{background:color-mix(in srgb,var(--warn) 20%,var(--card))}
+.reqoffer{margin:0;font-size:14px;color:var(--soft)}
+.reqlines{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.reqlines li{display:flex;gap:8px}.reqlines span{width:16px;flex:none;font-weight:700}
+.reqlines .y span{color:var(--ok)}.reqlines .n span{color:var(--coral)}.reqlines .q span{color:var(--soft)}
+.reqmeta{display:grid;gap:2px;font-size:14px}
+.reqc .row{gap:14px}.reqc .mini{padding:0;min-height:32px}
+.reqhelp{margin:0;padding:12px 14px 12px 30px;border-radius:12px;background:var(--tint);font-size:14px;display:grid;gap:4px}

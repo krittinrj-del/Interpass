@@ -40,6 +40,8 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   const nActs = t.acts?.length ?? 0;
   status["activity-log"] = nActs ? `${nActs} ${nActs === 1 ? "activity" : "activities"} logged` : "Nothing logged yet";
   const psLen = (t.ps?.a ?? []).reduce((n, x) => n + [...x].length, 0), esW = t.essay?.text.trim() ? t.essay.text.trim().split(/\s+/).length : 0;
+  const rq = t.req;
+  status.requirements = rq && (rq.mode === "al" ? rq.al.some((x) => x.s && x.g) : rq.ib.total > 0) ? "Grades entered: see which courses you meet" : "Add your predicted grades";
   status.statement = psLen ? `UCAS: ${psLen.toLocaleString("en-GB")} / 4,000 characters` : esW ? `Common App essay: ${esW} words` : "Not started";
   status["daily-question"] = t.daily?.[today] != null ? "Answered today ✓" : "Today’s question is waiting";
   return (
