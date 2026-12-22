@@ -5,6 +5,7 @@ import { PageShell } from "@/components/SiteNav";
 import { DailyQuestion, type DailyQ } from "@/components/tools/DailyQuestion";
 import { GradeCheck } from "@/components/tools/GradeCheck";
 import { Planner } from "@/components/tools/Planner";
+import { ActivityLog } from "@/components/tools/ActivityLog";
 import { BeforeFly, type FlyData } from "@/components/tools/BeforeFly";
 import { MoneyAbroad, type Currencies } from "@/components/tools/MoneyAbroad";
 import { TestFinder, type AdmTest } from "@/components/tools/TestFinder";
@@ -24,6 +25,7 @@ import subjects from "../../../../../data/revision-subjects.json";
 import fly from "../../../../../data/predeparture.json";
 import cost from "../../../../../data/cost-presets.json";
 import tariff from "../../../../../data/ucas-tariff-alevel.json";
+import reading from "../../../../../data/reading-list.json";
 import { Eyebrow } from "@/components/Eyebrow";
 
 export const dynamicParams = false;
@@ -51,6 +53,7 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
     timeline: <TimelineTool serverToday={today} />,
     money: <MoneyAbroad currencies={Object.fromEntries(Object.entries(cost.countries).map(([k, c]) => [k, { cur: c.cur, sym: c.sym, rate: c.rate }])) as Currencies} serverToday={today} />,
     "before-you-fly": <BeforeFly data={fly as FlyData} serverToday={today} />,
+    "activity-log": <ActivityLog serverToday={today} books={reading.books.map((b) => ({ id: b.id, title: b.title, author: b.author }))} />,
     applications: <Tracker templates={templates} serverToday={today} />,
     grades: <GradeCheck tariff={tariff as Record<string, number>} />,
     "thai-time": <ThaiTime presets={presets} serverToday={today} />,

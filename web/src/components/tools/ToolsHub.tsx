@@ -34,6 +34,8 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   if (t.fly) status["before-you-fly"] = `${t.fly.done.length} steps done${t.fly.date ? ` · flight in ${Math.max(0, daysBetween(today, t.fly.date))} days` : ""}`;
   if (t.money) { const m = today.slice(0, 7), mn = t.money; const left = mn.income.reduce((s, x) => s + x.amt, 0) - mn.bills.reduce((s, x) => s + x.amt, 0) - mn.spend.filter((x) => x.date.startsWith(m)).reduce((s, x) => s + x.amt, 0); status.money = `${left < 0 ? "Over budget by" : "Left this month:"} ${Math.abs(Math.round(left)).toLocaleString("en-US")}`; }
   if (t.timeline) { const nx = upcoming(t.timeline, today, 6)[0]; status.timeline = nx ? `Next: ${nx.title} (${MONTHS[nx.m]} ${nx.y})` : `${t.timeline.events.length} marks`; } else status.timeline = "Make your plan";
+  const nActs = t.acts?.length ?? 0;
+  status["activity-log"] = nActs ? `${nActs} ${nActs === 1 ? "activity" : "activities"} logged` : "Nothing logged yet";
   status["daily-question"] = t.daily?.[today] != null ? "Answered today ✓" : "Today’s question is waiting";
   return (
     <div className="troute">
@@ -59,6 +61,7 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
                 <p className="trwhen">{st.when}{i === here && <span className="trhere">You are here</span>}</p>
                 <h2>{st.title}</h2>
                 {i >= here && <ul className="trtodo">{st.todo.map((t) => <li key={t}>{t}</li>)}</ul>}
+                {i >= here && st.links && <p className="trlinks">Also useful: {st.links.map((l, j) => <span key={l.href}>{j > 0 && " · "}<TLink href={l.href}>{l.label}</TLink></span>)}</p>}
                 {dates.length > 0 && (
                   <ul className="trdates" aria-label="Official dates">
                     <li className="trfor">Next official dates</li>

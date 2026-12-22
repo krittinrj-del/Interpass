@@ -56,10 +56,15 @@ export interface ToolsState {
   careers?: string[];               // career ids the student is interested in
   quiz?: { a: (number | null)[]; at: string }; // career quiz answers 0–4 per question
   parentNotes?: ParentNote[];       // 👍 and comments sent back by parents
+  acts?: Activity[];                // Activity log
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
 /** A note from a parent: on one timeline block (ev) or a general message. r = reaction emoji, t = text. */
 export interface ParentNote { id: string; from: string; at: string; ev?: string; title?: string; r?: string; t?: string; seen?: boolean }
+/** One thing done beyond lessons, for the Activity log. Months are "yyyy-mm"; end "" = still going.
+ *  sup = about the subject the student wants to study; star = in the Common App top 10; ref = where it came from ("book:<id>"). */
+export type ActKind = "reading" | "course" | "project" | "competition" | "work" | "volunteer" | "sport-arts" | "leadership" | "other";
+export interface Activity { id: string; kind: ActKind; title: string; org?: string; role?: string; start: string; end: string; hrs?: number; wks?: number; what: string; learned?: string; sup?: boolean; star?: boolean; ref?: string }
 /** Monthly budget for a student abroad. Amounts are in the country's currency. */
 export interface Money {
   k: string;
