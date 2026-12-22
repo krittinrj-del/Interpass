@@ -165,3 +165,8 @@ npm run cf:preview
 - `components/tools/GoalPainting.tsx`: canvas reveal from the ground up in a per-student seeded pattern; new progress since the last visit (`ip-goal-seen-v1`, per device) paints in wet, then dries. Respects reduced motion.
 - `lib/goal-art.ts`: list of commissioned paintings (one finished square watercolour per university, optional transparent detail layers per activity kind). The pencil stage is generated from the painting in the browser. Only add art InterPass owns or has a licence for.
 - Fairness: every check counts the same, a free activity earns the same detail as a paid one, no leaderboard.
+
+## Timeline calendar (`/tools/timeline`)
+- `components/tools/TimelineCalendar.tsx` is the default view (Week / Month); `Year plan` opens the existing editable grid (`PlanGrid` in `TimelineTool.tsx`). The choice is remembered in `ip-tl-view-v1` and `ip-tl-cal-v1`.
+- It shows official dates that fit the student (`relevance()` in `lib/official.ts`), fixed yearly deadlines for their Year 13 (UCAS 15 Oct, US early/regular/1 May), timeline blocks, My week to-dos and Activity log entries.
+- Side panel: selected item (with UCAS 18:00 UK time converted to Thai time, calendar reminder, add to plan), Coming up, busy weeks (big dates within 7 days), ideas for the month.

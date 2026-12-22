@@ -7,6 +7,7 @@ import { newId } from "@/lib/week";
 import { changed, officialDates, toBlock, withBlocks } from "@/lib/official";
 import { OfficialDates } from "./OfficialDates";
 import { NoteItem, SharePlan } from "../family/Family";
+import { TimelineCalendar } from "./TimelineCalendar";
 
 const YEARS = [7, 8, 9, 10, 11, 12, 13];
 const KINDS = (Object.keys(KIND) as TlKind[]).filter((k) => k !== "school");
@@ -99,7 +100,7 @@ function Customise({ view, setView }: { view: TlView; setView: (p: Partial<TlVie
 type Draft = TlEvent & { isNew?: boolean };
 type Drag = { id: string; y: number; m: number; len: number; mode: "move" | "size" };
 
-export function TimelineTool({ serverToday }: { serverToday: string }) {
+function PlanGrid({ serverToday }: { serverToday: string }) {
   const today = useToday(serverToday);
   const { state, setTool } = useUserState();
   const tl = state.tools.timeline, kid = activeProfile(state);
@@ -329,5 +330,27 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
         )}
       </dialog>
     </div>
+  );
+}
+
+const VIEW_KEY = "ip-tl-view-v1";
+/** The Timeline page: a calendar of what's coming up (default) and the editable plan across the years. */
+export function TimelineTool({ serverToday }: { serverToday: string }) {
+  const [v, setV] = useState<"cal" | "plan">("cal");
+  useEffect(() => { try { if (localStorage.getItem(VIEW_KEY) === "plan") setV("plan"); } catch {} }, []);
+  const pick = (x: "cal" | "plan") => { setV(x); try { localStorage.setItem(VIEW_KEY, x); } catch {} window.scrollTo({ top: 0 }); };
+  if (v === "cal") return <TimelineCalendar serverToday={serverToday} onPlan={() => pick("plan")} />;
+  return (
+    <>
+      <div className="tcbar tcbar-plan">
+        <b>Year plan</b>
+        <div className="seg" role="group" aria-label="View">
+          <button aria-pressed={false} onClick={() => pick("cal")}>Week</button>
+          <button aria-pressed={false} onClick={() => pick("cal")}>Month</button>
+          <button aria-pressed>Year plan</button>
+        </div>
+      </div>
+      <PlanGrid serverToday={serverToday} />
+    </>
   );
 }
