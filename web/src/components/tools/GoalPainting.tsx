@@ -21,7 +21,9 @@ function noise(seed: number) {
   };
   return (x: number, y: number) => { let t = 0, a = .5, f = 1; for (let o = 0; o < 5; o++) { t += a * v(x * f, y * f); a *= .5; f *= 2.1; } return t; };
 }
-const loadSrc = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+// site paths ("/goal-art/…") also work in the preview, where the site lives under a sub-path
+const sitePath = (src: string) => { const nx = (globalThis as { __ipNx?: string }).__ipNx; return nx && src.startsWith("/") ? nx.replace(/nx\/$/, "") + src.slice(1) : src; };
+const loadSrc = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = sitePath(src); });
 const loadImg = (svg: string) => loadSrc("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
 /** Draw an image to fill the square, cropping the longer side. */
 function cover(ctx: CanvasRenderingContext2D, img: HTMLImageElement) {
