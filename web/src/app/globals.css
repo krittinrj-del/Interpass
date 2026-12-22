@@ -1164,3 +1164,39 @@ button.scht{cursor:pointer}button.scht:hover b{color:var(--coral)}
   .schg{grid-column:4;grid-row:1/span 2}
 }
 @media print{.schg,.schmore{display:none!important}}
+
+/* ---------- Tools hub grouped by stage ---------- */
+.tstages{display:grid;gap:8px}
+.tsjump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;position:static;background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none;z-index:auto}
+.tsjump a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.tsjump a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--coralink);font-size:14px}
+.tsjump a:hover{border-color:var(--coral)}
+.tsjump :focus-visible{outline-color:var(--coral)}
+.tstage{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:80px}
+.tsjump+.tstage{border-top:0;padding-top:12px}
+.tsh{display:flex;gap:14px;align-items:flex-start;align-self:start;position:sticky;top:80px}
+.tsn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:18px}
+.tsh h2{font-size:26px;margin:0;line-height:1.15}
+.tsh p{margin:6px 0 0;color:var(--soft);font-size:15px;line-height:1.5}
+.tsh .tswhen{margin:0 0 4px;color:var(--coral);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-content:start}
+.tool.tmini{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}
+.tool.tmini:hover,.tool.tmini:focus-visible{transform:translateY(-2px)}
+.tmb{display:grid;gap:4px;flex:1;min-width:0}
+.tmini h3{font-size:18px;margin:0;line-height:1.25}
+.tmini .tms{color:var(--soft);font-size:14px;line-height:1.45}
+.tmini .tstat{margin-top:4px}
+.tmini .tarr{color:var(--coralink);font-size:18px;font-weight:600;align-self:center;transition:transform .2s ease}
+.tmini:hover .tarr{transform:translateX(3px)}
+@media(max-width:860px){
+  .tstage{grid-template-columns:1fr;gap:16px;padding:22px 0}
+  .tsh{position:static}
+}
+@media(max-width:560px){
+  .tsjump{display:grid;grid-template-columns:1fr 1fr}
+  .tsjump a{font-size:14px}
+  .tsh h2{font-size:22px}
+  .tool.tmini{padding:14px;align-items:center}
+  .tmini .tms{display:none}
+}
+@media(prefers-reduced-motion:reduce){.tmini .tarr{transition:none}.tmini:hover .tarr{transform:none}}

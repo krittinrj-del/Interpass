@@ -1,13 +1,13 @@
 "use client";
 import { daysBetween } from "@/lib/dates";
 import { useToday, useUserState } from "@/lib/store";
-import { TOOLS } from "@/lib/tools-meta";
+import { STAGES, TOOLS } from "@/lib/tools-meta";
 import { MONTHS, upcoming } from "@/lib/timeline";
 import { weekStats } from "@/lib/week";
 import { ToolIcon } from "./ToolIcon";
 import { TLink } from "../TLink";
 
-/** Tool cards with a live line from the active child's saved data. */
+/** Tools grouped by stage (plan, exams, apply, go abroad), each card with a live line from the active child's saved data. */
 export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; testDeadline: string }) {
   const today = useToday(serverToday);
   const { state } = useUserState();
@@ -26,16 +26,38 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   if (t.timeline) { const nx = upcoming(t.timeline, today, 6)[0]; status.timeline = nx ? `Next: ${nx.title} (${MONTHS[nx.m]} ${nx.y})` : `${t.timeline.events.length} marks`; } else status.timeline = "Make your plan";
   status["daily-question"] = t.daily?.[today] != null ? "Answered today ✓" : "Today’s question is waiting";
   return (
-    <div className="thub">
-      {TOOLS.map((x) => (
-        <TLink key={x.slug} href={`/tools/${x.slug}`} className="tool" style={{ viewTransitionName: `tc-${x.slug}` }}>
-          <ToolIcon d={x.icon} name={`ti-${x.slug}`} />
-          <h2 style={{ viewTransitionName: `tt-${x.slug}`, width: "fit-content" }}>{x.title}</h2>
-          <p>{x.short}</p>
-          {status[x.slug] && <span className="tstat">{status[x.slug]}</span>}
-          <span className="tgo" aria-hidden="true">Open →</span>
-        </TLink>
-      ))}
+    <div className="tstages">
+      <nav className="tsjump" aria-label="Jump to a stage">
+        {STAGES.map((g, i) => <a key={g.key} href={`#stage-${g.key}`}><b>{i + 1}</b>{g.title}</a>)}
+      </nav>
+      {STAGES.map((g, i) => {
+        const tools = TOOLS.filter((x) => x.stage === g.key);
+        return (
+          <section key={g.key} id={`stage-${g.key}`} className="tstage" aria-labelledby={`sh-${g.key}`}>
+            <header className="tsh">
+              <span className="tsn" aria-hidden="true">{i + 1}</span>
+              <div>
+                <p className="tswhen">{g.when}</p>
+                <h2 id={`sh-${g.key}`}>{g.title}</h2>
+                <p>{g.text}</p>
+              </div>
+            </header>
+            <div className="tsc">
+              {tools.map((x) => (
+                <TLink key={x.slug} href={`/tools/${x.slug}`} className="tool tmini" style={{ viewTransitionName: `tc-${x.slug}` }}>
+                  <ToolIcon d={x.icon} name={`ti-${x.slug}`} />
+                  <span className="tmb">
+                    <h3 style={{ viewTransitionName: `tt-${x.slug}`, width: "fit-content" }}>{x.title}</h3>
+                    <span className="tms">{x.short}</span>
+                    {status[x.slug] && <span className="tstat">{status[x.slug]}</span>}
+                  </span>
+                  <span className="tarr" aria-hidden="true">→</span>
+                </TLink>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

@@ -18,7 +18,7 @@ export default function Page() {
     <PageShell current="tools">
       <header className="vhead band"><div className="wrap">
         <Eyebrow trail="Tools" /><h1>Study abroad <em>tools</em></h1>
-        <p>Ten free tools for applying and studying abroad. Your work is saved on this device, separately for each child.</p>
+        <p>Ten free tools, grouped by where you are on the way to university. Your work is saved on this device, separately for each child.</p>
       </div></header>
       <section className="band"><div className="wrap" style={{ display: "grid", gap: 20 }}>
         <ProfileBar />
